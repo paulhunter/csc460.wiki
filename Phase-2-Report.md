@@ -51,9 +51,11 @@ task_send_packet periodically sends the current control packet created by task_p
 
 <INSERT TASK_send_packet>
 
-In order to ensure that each of the two tasks was completing regularly, we sampled the execution time of each of the tasks using a logic analyzer and found that the tasks complete on average in XXms for task_poll_sensors and YYms for task_send_packet. Given these values we opted to schedule the task_poll_sensors every XXms with an starting offset of X ticks, while scheduling task_send_packet every YYms with a starting offset of Y ticks. A timing diagram from the logic analyze below shows a period of execution. Signals indicate they are executing a task when the signal is high, and the signals within the diagram are listed in the order: idle_task, task_poll_sensors, and task_send_packet. 
+In order to ensure that each of the two tasks was completing regularly, we sampled the execution time of each of the tasks using a logic analyzer and found that the tasks complete on average in <1ms for task_poll_sensors and ~5.2ms for task_send_packet. Given these values we opted to schedule the task_poll_sensors every 20ms with an starting offset of 0 ticks, while scheduling task_send_packet every 20ms with a starting offset of 2 ticks; ticks are 1ms long in this case A timing diagram from the logic analyze below shows a period of execution. Signals indicate they are executing a task when the signal is high, and the signals within the diagram are listed in the order: idle_task, task_poll_sensors, and task_send_packet. 
 
-<INSERT TIMING DIAGRAM w. idle_task on 1, task_poll_ensors on 2, task_send_packet on 3>
+<img src="https://github.com/paulhunter/csc460/blob/master/P2_TTA/images/figure_5.png" height="260">
+
+<i>Figure 5 - Schedule of Tasks Timing Diagram </i>
 
 By testing the execution times of our tasks before deciding their schedule, we were able to avoid any timing issues. The limited number of peripherals and tasks meant that the load of the system was low, with many additional cycles which could be used for other tasks in the future. 
 
