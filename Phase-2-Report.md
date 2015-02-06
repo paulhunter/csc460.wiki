@@ -1,4 +1,4 @@
-# 1.0 Phase 2 Report - Radio Control Roomba
+# 1.0 Introduction
 In this phase we connected the ATmega2560 microcontroller to two peripherals, a two-axis plus switch joystick, and the nRF24L01 radio used to communicate with a companion system responsible for interfacing with the IRobot Roomba. 
 
 ## 1.1 System Overview
@@ -34,4 +34,29 @@ We ran into a few snags with using the nRF24L01, the first was the radio_rxhandl
 The nRF24L01 units seem to have a common suite of problems, often packets don't appear to arrive at the receiver, likely due to noise within the room at the 2.4GHz band in general. To combat this, we send a packet every 200ms to ensure the Roobma is notified of changes in our desired state, ensuring the Roomba does not go wandering after not receiving a 'stop' packet.
 
 #3.0 Roomba Protocol
+The packets sent to the Roomba follow the Roomba Protocol provided for the moment. This section will discuss the relevant protocol aspects utilized for this phase. The Roomba packet structure consists of a type identifier, timestamp, and payload space, a union of the possible options. Packets are sent to the receiver, which interfaces with the Roomba using UART/USART. 
+
+To drive, the Roomba, an opcode 137 is used. The command expects four bytes of data to follow, which specify the velocity (-500 to 500 mm/sec) and radius of the Roomba's drive path (-2000 - 2000 mm) using two 16-bit signed integers. To allow for driving straight, a radius value 0x8000 can be used. 
+
+As we did in Phase 1 <INSERT LINK>, we use a joystick to allow for user input. In this project, we utilized both axis to allow for control of the velocity and radius of movement of the Roomba. A slightly augmented version of the joystick driver we created last phase was used again, sampling the axis angles via analog and mapping the value to a custom range after applying a deadzone.
+
+#4.0 Scheduling and Task Management
+In this phase of the project, we adopted the super simple tie triggered scheduler created by the Lab TA Neil, which he details in his blog post <a href="http://nrqm.ca/mechatronics-lab-guide/lab-guide-time-triggered-scheduling/">here</a>. His simple scheduler allows for the creation of tasks which are specified with a start time and period of execution. After the system initializes, the scheduler starts at tick 0, calling task function as per their scheduling assignments made by the developer. The scheduler does nothing to prevent tasks from running into the time slot of another, ensuring this does not happen is the job of the developer. 
+
+For our project we used two period tasks, task_poll_sensors, and task_send_packet, responsible for the polling of joystick input, and sending packets to the Roomba respectively. task_poll_sensors, shown below, takes a button press as a higher priority signal than joystick movement, in the event that a button is pushed, we order the Roomba to stop and fire its IR emitter, if no button press is detected, a standard drive control packet is sent, either with a change in speed or stop order depending on the position of the joystick. 
+
+<INSERT TASK POLLSENSORS>
+
+task_send_packet periodically sends the current control packet created by task_poll_sensors to the Roomba. Its simple code is shown below, utilizing the infrastructure provided to us and mentioned previously. 
+
+<INSERT TASK_send_packet>
+
+In order to ensure that each of the two tasks was completing regularly, we sampled the execution time of each of the tasks using a logic analyzer and found that the tasks complete on average in XXms for task_poll_sensors and YYms for task_send_packet. Given these values we opted to schedule the task_poll_sensors every XXms with an starting offset of X ticks, while scheduling task_send_packet every YYms with a starting offset of Y ticks. A timing diagram from the logic analyze below shows a period of execution. Signals indicate they are executing a task when the signal is high, and the signals within the diagram are listed in the order: idle_task, task_poll_sensors, and task_send_packet. 
+
+<INSERT TIMING DIAGRAM w. idle_task on 1, task_poll_ensors on 2, task_send_packet on 3>
+
+By testing the execution times of our tasks before deciding their schedule, we were able to avoid any timing issues. The limited number of peripherals and tasks meant that the load of the system was low, with many additional cycles which could be used for other tasks in the future. 
+
+#4.0 Conclusions
+The current system fills the requirements presented for Phase 2. We created a base station which allows for user input on a joystick to control the Roomba bot augmented with an IR emitter. Future work will include further interfacing with the features of the available radio API, collecting information from the Roomba and making use of the servomotor mounted to the Roomba that could be used to aim to IR sensor, relative to the Roomba. We may also investigate methods to make the system more fault tolerant and modular, investigating other timing options to create a more responsive system.  
 
