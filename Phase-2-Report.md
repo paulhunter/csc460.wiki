@@ -63,6 +63,5 @@ By testing the execution times of our tasks before deciding their schedule, we w
 The current system fills the requirements presented for Phase 2. We created a base station which allows for user input on a joystick to control the Roomba bot augmented with an IR emitter. Future work will include further interfacing with the features of the available radio API, collecting information from the Roomba and making use of the servomotor mounted to the Roomba that could be used to aim to IR sensor, relative to the Roomba. We may also investigate methods to make the system more fault tolerant and modular, investigating other timing options to create a more responsive system.  
 
 #5.0 Video Demonstration
-Below is a video of the Roomba operating our control to drive to and fire the IR emitter at a target. 
-<iframe width="640" height="390" src="https://www.youtube.com/embed/pdafcMV6vuc" frameborder="0" ></iframe>
+A <a href="https://www.youtube.com/embed/pdafcMV6vuc">video</a> of the Roomba operating our control to drive to and fire the IR emitter at a target. 
 
