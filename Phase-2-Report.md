@@ -4,10 +4,10 @@ In this phase we connected the ATmega2560 microcontroller to two peripherals, a 
 ## 1.1 System Overview
 Below in Figures 1 and 2 we show the high level block diagrams of each of the systems; in this report however we will not be speaking to the implementation of the Roomba control system. Which receives our commands and forwards appropriate control signals to the Roomba hardware.
 
-<img src="https://github.com/paulhunter/csc460/blob/master/P2_TTA/images/figure_1.png" height="400">
+<img src="https://github.com/paulhunter/csc460/blob/master/P2_TTA/images/figure_1.png">
 <br><i>Figure 1 - High Level Block Diagram of Control Basestation</i>
 
-<img src="https://github.com/paulhunter/csc460/blob/master/P2_TTA/images/figure_2.png" height="400">
+<img src="https://github.com/paulhunter/csc460/blob/master/P2_TTA/images/figure_2.png">
 <br><i>Figure 2 - High Level Block Diagram of Augmented Roomba</i>
 
 
@@ -15,12 +15,12 @@ Below in Figures 1 and 2 we show the high level block diagrams of each of the sy
 We interfaced the Atmega2560 with a joystick and radio transceiver to allow for the collection of user control input and transmission of control packets to the receiver. Below in Figures 3 and 4 the wiring diagrams for these components are provided. Identical to our work in Phase 1 <INSERT LINK> we used a 10K ohm pull-up resistor on the switch (SW) line. 
 
 
-<img src="https://github.com/paulhunter/csc460/blob/master/P2_TTA/images/figure_3.png" height="260">
+<img src="https://github.com/paulhunter/csc460/blob/master/P2_TTA/images/figure_3.png">
 
 <i>Figure 3 - Wiring Diagram of Two-axis Joystick</i>
 
 
-<img src="https://github.com/paulhunter/csc460/blob/master/P2_TTA/images/figure_4.png" height="260">
+<img src="https://github.com/paulhunter/csc460/blob/master/P2_TTA/images/figure_4.png">
 
 <i>Figure 4 - Wiring Diagram of nRF24L01 Transceiver</i>
 
@@ -38,7 +38,7 @@ The packets sent to the Roomba follow the Roomba Protocol provided for the momen
 
 To drive, the Roomba, an opcode 137 is used. The command expects four bytes of data to follow, which specify the velocity (-500 to 500 mm/sec) and radius of the Roomba's drive path (-2000 - 2000 mm) using two 16-bit signed integers. To allow for driving straight, a radius value 0x8000 can be used. 
 
-As we did in Phase 1 <INSERT LINK>, we use a joystick to allow for user input. In this project, we utilized both axis to allow for control of the velocity and radius of movement of the Roomba. A slightly augmented version of the joystick driver we created last phase was used again, sampling the axis angles via analog and mapping the value to a custom range after applying a deadzone.
+As we did in Phase 1 <INSERT LINK>, we use a joystick to allow for user input. In this project, we utilized both axis to allow for control of the velocity and radius of movement of the Roomba. A slightly augmented version of the joystick driver we created last phase was used again, sampling the axis angles via analog and mapping the value to a custom range after applying a dead-zone.
 
 #4.0 Scheduling and Task Management
 In this phase of the project, we adopted the super simple tie triggered scheduler created by the Lab TA Neil, which he details in his blog post <a href="http://nrqm.ca/mechatronics-lab-guide/lab-guide-time-triggered-scheduling/">here</a>. His simple scheduler allows for the creation of tasks which are specified with a start time and period of execution. After the system initializes, the scheduler starts at tick 0, calling task function as per their scheduling assignments made by the developer. The scheduler does nothing to prevent tasks from running into the time slot of another, ensuring this does not happen is the job of the developer. 
@@ -53,7 +53,7 @@ task_send_packet periodically sends the current control packet created by task_p
 
 In order to ensure that each of the two tasks was completing regularly, we sampled the execution time of each of the tasks using a logic analyzer and found that the tasks complete on average in <1ms for task_poll_sensors and ~5.2ms for task_send_packet. Given these values we opted to schedule the task_poll_sensors every 20ms with an starting offset of 0 ticks, while scheduling task_send_packet every 20ms with a starting offset of 2 ticks; ticks are 1ms long in this case A timing diagram from the logic analyze below shows a period of execution. Signals indicate they are executing a task when the signal is high, and the signals within the diagram are listed in the order: idle_task, task_poll_sensors, and task_send_packet. 
 
-<img src="https://github.com/paulhunter/csc460/blob/master/P2_TTA/images/figure_5.png" height="260">
+<img src="https://github.com/paulhunter/csc460/blob/master/P2_TTA/images/figure_5.png">
 
 <i>Figure 5 - Schedule of Tasks Timing Diagram </i>
 
