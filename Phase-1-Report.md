@@ -79,11 +79,11 @@ Overall, Phase 1 was a success. We implemented a simple scheme to aim an IR tran
 #5.0 Pictures and Videos
 
 
-<img src="https://github.com/paulhunter/csc460/blob/master/P1/images/figure5.png">
+<img src="https://github.com/paulhunter/csc460/blob/master/P1/images/figure5.jpg">
 <br><i>Figure 5 - A side view picture of our implementation</i>
 
 
-<img src="https://github.com/paulhunter/csc460/blob/master/P1/images/figure6.png">
+<img src="https://github.com/paulhunter/csc460/blob/master/P1/images/figure6.jpg">
 <br><i>Figure 6 - A top down view of our implementation</i>
 
 
