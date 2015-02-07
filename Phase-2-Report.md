@@ -12,7 +12,7 @@ Below in Figures 1 and 2 we show the high level block diagrams of each of the sy
 
 
 ## 1.2 Hardware Interfaces
-We interfaced the Atmega2560 with a joystick and radio transceiver to allow for the collection of user control input and transmission of control packets to the receiver. Below in Figures 3 and 4 the wiring diagrams for these components are provided. Identical to our work in Phase 1 <INSERT LINK> we used a 10K ohm pull-up resistor on the switch (SW) line. 
+We interfaced the Atmega2560 with a joystick and radio transceiver to allow for the collection of user control input and transmission of control packets to the receiver. Below in Figures 3 and 4 the wiring diagrams for these components are provided. Identical to our work in <a href="https://github.com/paulhunter/csc460/wiki/Phase-1-Report">Phase 1</a> we used a 10K ohm pull-up resistor on the switch (SW) line. 
 
 
 <img src="https://github.com/paulhunter/csc460/blob/master/P2_TTA/images/figure_3.png">
@@ -38,14 +38,73 @@ The packets sent to the Roomba follow the Roomba Protocol provided for the momen
 
 To drive, the Roomba, an opcode 137 is used. The command expects four bytes of data to follow, which specify the velocity (-500 to 500 mm/sec) and radius of the Roomba's drive path (-2000 - 2000 mm) using two 16-bit signed integers. To allow for driving straight, a radius value 0x8000 can be used. 
 
-As we did in Phase 1 <INSERT LINK>, we use a joystick to allow for user input. In this project, we utilized both axis to allow for control of the velocity and radius of movement of the Roomba. A slightly augmented version of the joystick driver we created last phase was used again, sampling the axis angles via analog and mapping the value to a custom range after applying a dead-zone.
+As we did in <a href="https://github.com/paulhunter/csc460/wiki/Phase-1-Report">Phase 1</a>, we used a joystick to allow for user input. In this project, we utilized both axis to allow for control of the velocity and radius of movement of the Roomba. A slightly augmented version of the joystick driver we created last phase was used again, sampling the axis angles via analog and mapping the value to a custom range after applying a dead-zone.
 
 #4.0 Scheduling and Task Management
 In this phase of the project, we adopted the super simple tie triggered scheduler created by the Lab TA Neil, which he details in his blog post <a href="http://nrqm.ca/mechatronics-lab-guide/lab-guide-time-triggered-scheduling/">here</a>. His simple scheduler allows for the creation of tasks which are specified with a start time and period of execution. After the system initializes, the scheduler starts at tick 0, calling task function as per their scheduling assignments made by the developer. The scheduler does nothing to prevent tasks from running into the time slot of another, ensuring this does not happen is the job of the developer. 
 
 For our project we used two period tasks, task_poll_sensors, and task_send_packet, responsible for the polling of joystick input, and sending packets to the Roomba respectively. task_poll_sensors, shown below, takes a button press as a higher priority signal than joystick movement, in the event that a button is pushed, we order the Roomba to stop and fire its IR emitter, if no button press is detected, a standard drive control packet is sent, either with a change in speed or stop order depending on the position of the joystick. 
 
-<INSERT TASK POLLSENSORS>
+'
+void task_poll_sensors()
+{
+digitalWrite(SENSOR_TASK_DEBUG_PIN, HIGH);
+//Sample each of the two axes at the same time.
+joy_x_value = analogRead(JOY_X_APIN);
+joy_y_value = analogRead(JOY_Y_APIN);
+//Apply Deadzone and scaling to the Y axis.
+int val = map(joy_y_value, 0, 1023, MIN_JOY_Y_VAL, MAX_JOY_Y_VAL);
+if (val <= HIGH_JOY_Y_DZ && val >= LOW_JOY_Y_DZ)
+{
+joy_y_value = 0;
+}
+else
+{
+joy_y_value = val;
+}
+//Apply deadzone and scaling to the X axis.
+val = map(joy_x_value, 0, 1023, -1800, 1800);
+if (val <= HIGH_JOY_X_DZ && val >= LOW_JOY_X_DZ)
+{
+joy_x_value = ROOMBA_NEUTRAL_DEGREE;
+}
+else
+{
+if (joy_y_value == 0)
+{
+if (val < 0)
+{
+joy_y_value = 200;
+joy_x_value = -1;
+} else {
+joy_y_value = 200;
+joy_x_value = 1;
+}
+}
+else
+{
+if (val < 0)
+{
+joy_x_value = MIN_JOY_X_VAL - val;
+} else {
+joy_x_value = MAX_JOY_X_VAL - val;
+}
+}
+}
+//Sample and set the Switch flag.
+if(digitalRead(JOY_SW_DPIN) == LOW)
+{
+joy_sw_pushed = 1;
+roombaIrCommand();
+}
+else
+{
+joy_sw_pushed = 0;
+roombaMoveCommand(joy_y_value, joy_x_value);
+}
+digitalWrite(SENSOR_TASK_DEBUG_PIN, LOW);
+}
+'
 
 task_send_packet periodically sends the current control packet created by task_poll_sensors to the Roomba. Its simple code is shown below, utilizing the infrastructure provided to us and mentioned previously. 
 
