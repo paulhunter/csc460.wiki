@@ -50,7 +50,7 @@ For our project we used two periodic tasks, `task_poll_sensors`, and `task_send_
 
 <INSERT TASK_send_packet>
 
-In order to ensure that each of the two tasks was completing regularly, we sampled the execution time of each of the tasks using a logic analyzer and found that the tasks complete on average in <1ms for `task_poll_sensors` and ~5.2ms for `task_send_packet`. Given these values we opted to schedule the `task_poll_sensors` every 20ms with an starting offset of 0 ticks, while scheduling `task_send_packet` every 20ms with a starting offset of 2 ticks; ticks are 1ms long in this case A timing diagram from the logic analyze below shows a period of execution. Signals indicate they are executing a task when the signal is high, and the signals within the diagram are listed in the order: `idle`, `task_poll_sensors`, and `task_send_packet`. 
+In order to ensure that each of the two tasks was completing regularly, we sampled the execution time of each of the tasks using a logic analyzer and found that the tasks complete on average in <1ms for `task_poll_sensors` and ~5.2ms for `task_send_packet`. Given these values we opted to schedule the `task_poll_sensors` every 20ms with an starting offset of 0 ticks, while scheduling `task_send_packet` every 20ms with a starting offset of 2 ticks; ticks are 1ms long in this case. A timing diagram from the logic analyze below shows a period of execution. Signals indicate they are executing a task when the signal is high, and the signals within the diagram are listed in the order: `idle`, `task_poll_sensors`, and `task_send_packet`. 
 
 <img src="https://github.com/paulhunter/csc460/blob/master/P2_TTA/images/figure_5.png">
 
