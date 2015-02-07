@@ -14,21 +14,21 @@ In Phase 2 we began our out interfacing with the IRobot Roomba unit which is ret
 
 In this phase of the project, our Arduino board is connected to three external devices, the joystick, servomotor, and IR emitter. The block diagram below shows a simplified view of the connections between each component. Power lines are omitted and data lines are shown with arrows indicating the flow of information. Figures 2 through 4, which follow below, provide a detailed wiring diagram for each peripheral interfaced with the Arduino system. 
 
-Block Diagram - New Page (1).png
 
-Figure 1 - High-level block diagram of system components
-
-
-
-Figure 2 - Wiring diagram of Joystick
+<img src="https://github.com/paulhunter/csc460/blob/master/P1/images/figure1.png">
+<br><i>Figure 1 - High-level block diagram of system components</i>
 
 
+<img src="https://github.com/paulhunter/csc460/blob/master/P1/images/figure2.png">
+<br><i>Figure 2 - Wiring diagram of Joystick</i>
 
-Figure 3 - Servomotor Wiring Diagram
+
+<img src="https://github.com/paulhunter/csc460/blob/master/P1/images/figure3.png">
+<br><i>Figure 3 - Servomotor Wiring Diagram</i>
 
 
-
-Figure 4 - IR Emitter wiring diagram
+<img src="https://github.com/paulhunter/csc460/blob/master/P1/images/figure4.png">
+<br><i>Figure 4 - IR Emitter wiring diagram</i>
 
 
 ##2.1 Joystick and Servo Motor
@@ -78,13 +78,12 @@ Overall, Phase 1 was a success. We implemented a simple scheme to aim an IR tran
 
 #5.0 Pictures and Videos
 
-20150126_150254.jpg
 
-Figure 5 - A side view picture of our implementation
+<img src="https://github.com/paulhunter/csc460/blob/master/P1/images/figure5.png">
+<br><i>Figure 5 - A side view picture of our implementation</i>
 
 
-20150126_150301.jpg
-
-Figure 6 - A top down view of our implementation
+<img src="https://github.com/paulhunter/csc460/blob/master/P1/images/figure6.png">
+<br><i>Figure 6 - A top down view of our implementation</i>
 
 
