@@ -45,10 +45,83 @@ In this phase of the project, we adopted the super simple tie triggered schedule
 
 For our project we used two periodic tasks, `task_poll_sensors`, and `task_send_packet`, responsible for the polling of joystick input, and sending packets to the Roomba respectively. `task_poll_sensors`, shown below, takes a button press as a higher priority signal than joystick movement, in the event that a button is pushed, we order the Roomba to stop and fire its IR emitter, if no button press is detected, a standard drive control packet is sent, either with a change in speed or stop order depending on the position of the joystick. 
 
+    void task_poll_sensors()
+    {
+        digitalWrite(SENSOR_TASK_DEBUG_PIN, HIGH);
+        //Sample each of the two axes at the same time.
+        joy_x_value = analogRead(JOY_X_APIN);
+        joy_y_value = analogRead(JOY_Y_APIN);
+        //Apply Deadzone and scaling to the Y axis.
+        int val = map(joy_y_value, 0, 1023, MIN_JOY_Y_VAL, MAX_JOY_Y_VAL);
+        if (val <= HIGH_JOY_Y_DZ && val >= LOW_JOY_Y_DZ)
+        {
+            joy_y_value = 0;
+        }
+        else
+        {
+            joy_y_value = val;
+        }
+        //Apply deadzone and scaling to the X axis.
+        val = map(joy_x_value, 0, 1023, -1800, 1800);
+        if (val <= HIGH_JOY_X_DZ && val >= LOW_JOY_X_DZ)
+        {
+            joy_x_value = ROOMBA_NEUTRAL_DEGREE;
+        }
+        else
+        {
+            if (joy_y_value == 0)
+            {
+                if (val < 0)
+                {
+                    joy_y_value = 200;
+                    joy_x_value = -1;
+                }
+                else
+                {
+                    joy_y_value = 200;
+                    joy_x_value = 1;
+                }
+            }
+            else
+            {
+                if (val < 0)
+                {
+                    joy_x_value = MIN_JOY_X_VAL - val;
+                }
+                else
+                {
+                    joy_x_value = MAX_JOY_X_VAL - val;
+                }
+            }
+        }
+        //Sample and set the Switch flag.
+        if (digitalRead(JOY_SW_DPIN) == LOW)
+        {
+            joy_sw_pushed = 1;
+            roombaIrCommand();
+        }
+        else
+        {
+            joy_sw_pushed = 0;
+            roombaMoveCommand(joy_y_value, joy_x_value);
+        }
+        digitalWrite(SENSOR_TASK_DEBUG_PIN, LOW);
+    }
 
 `task_send_packet` periodically sends the current control packet created by `task_poll_sensors` to the Roomba. Its simple code is shown below, utilizing the infrastructure provided to us and mentioned previously. 
 
-<INSERT TASK_send_packet>
+    void task_send_packet()
+    {
+        digitalWrite(PACKET_TASK_DEBUG_PIN, HIGH);
+        // No packet to send
+        if (!transFlag)
+        {
+            return;
+        }
+        Radio_Transmit(&transPacket, RADIO_WAIT_FOR_TX);
+        transFlag = 0;
+        digitalWrite(PACKET_TASK_DEBUG_PIN, LOW);
+    }
 
 In order to ensure that each of the two tasks was completing regularly, we sampled the execution time of each of the tasks using a logic analyzer and found that the tasks complete on average in <1ms for `task_poll_sensors` and ~5.2ms for `task_send_packet`. Given these values we opted to schedule the `task_poll_sensors` every 20ms with an starting offset of 0 ticks, while scheduling `task_send_packet` every 20ms with a starting offset of 2 ticks; ticks are 1ms long in this case. A timing diagram from the logic analyze below shows a period of execution. Signals indicate they are executing a task when the signal is high, and the signals within the diagram are listed in the order: `idle`, `task_poll_sensors`, and `task_send_packet`. 
 
