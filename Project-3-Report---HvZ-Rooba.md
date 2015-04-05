@@ -41,19 +41,33 @@ To interface with the Roomba, we used the onboard serial port intended for devel
 - Our pin choices based on software
 - uart.cpp, uart.h
 
+#5.2.3 Sending Commands to the Roomba
 
+#5.2.4 Receiving Sensor info from the Roomba
 
+#5.3 System tAsks
 
+#5.3.1 Communicating with the Base Station
+- using the nRF24L01 radio as we did previously
+- Each roomba is given a unique id, but all receive on the same channel. 
+- Handling packets, comm
 
-#5.3 Other Tasks
-- Similar to past work, blah blah
-- IR, Servo, Radio, See past project reports. 
+#5.3.1 IR Emitter
+- Past project work
+- How it integrates with the RTOS
+#5.3.2 IR Receiver
+- Past project work
+- how it integrates with the RTOS
+#5.3.3 Servomotor
+- past work
+- What we did this time
+- how it integrates with the RTOS
 
-#6.0 Communications
+#6.0 System Intercommunications
 - We had to overcome how to broadcast to the whole group without needing to create more networking architecture over the radio. 
 - Fortunately, the radio provides UDP +TCP-Features
 
-#6.1 Game Start Protocol
+#6.1 
 
 #6.2 
 
