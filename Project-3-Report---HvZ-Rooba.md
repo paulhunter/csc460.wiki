@@ -16,12 +16,9 @@ In our system we choose to give humans 'guns', using IR emitters in a fashion si
 
 When a human is tagged by a zombie, they lose their 'shield', a protective device we assumed they had at the start of the game. Upon a second tag by a zombie, a human 'turns', becoming a stunned zombie, later to become an active zombie player. 
 
-- Teams
-- Objectives
-- Start Conditions
-- Win Conditions
+Individual Roombas are controlled through autonomous functions such as wall detection, which were written or integrated by each of the teams. In addition, a common base station element allows each team to use a two joystick controller with a single push button. A video below shows a demo of the system. 
 
-
+<EMBED YOUTUBE VIDEO>
 
 #3.0 System Overview
 
