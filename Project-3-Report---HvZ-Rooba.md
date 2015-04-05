@@ -24,9 +24,9 @@ Individual Roombas are controlled through autonomous functions such as wall dete
 
 #4.0 Base Station
 
-#4.1 Overview 
+##4.1 Overview 
 
-#4.2 Controllers
+##4.2 Controllers
 - Wire diagram
 - Photos
 - Extensibility. 
@@ -35,20 +35,14 @@ Individual Roombas are controlled through autonomous functions such as wall dete
 
 #5.0 Roomba Controller
 
-#5.1 Overview
+##5.1 Overview
 - Block diagram of system. 
 
-#5.2 Interfacing with the Roomba
+##5.2 Interfacing with the Roomba
 To interface with the Roomba, we used the onboard serial port intended for developers/hackers. Using the definitions of commands available on Neil's site (nrqm.ca), we created command packets and sent them over the wire to Roomba. In addition to communication, the developers port on board provides a power connection to the battery of the Roomba, allowing us to power the Arduino with the introduction of a small power regulating circuit. The subsections which follow detail the hardware connections and software needed to make these possible two interactions possible, for a complete guide to the interface check out the IRobot OpenInterface specification for the Create-2 <a href="http://www.irobot.com/~/media/MainSite/PDFs/About/STEM/Create/create_2_Open_Interface_Spec.pdf">here</a>. 
 
-#5.2.1 Port Specification
-The Roomba port provides five wires which collectively provide power and a UART channel for the Arduino.  
-
-#5.2.1 Powering the Arduino from the Roomba
-
-- What power does the Roomba provided, what does the Arduino need (5v)
-- What curcuit do we use to regulate this power
-- Circuit Diagram
+###5.2.1 Powering the Arduino from the Roomba
+The Roomba port provides five wires which collectively provide power and a UART channel for the Arduino. The power portion of connector provides an unregulated connection to the Roomba's battery, which will provide a voltage between 15-17V. To power the Arduino, we need to regulate the voltage to 5V; to do this we use a simple 7805 power regulator circuit, examples of which are available all over the web, but also available in the <a href="https://www.sparkfun.com/datasheets/Components/LM7805.pdf">datasheet</a>. See 'Fixed-Output Regulator' on page 7. With the regulator breadboarded, we connected the output to our Arduino development board's power pins. 
 
 #5.2.2 Connecting the UART Channel
 - Details regarding the specifications of the Roomba and the developer connection can be found in the detailed guide provided by the manufacturer (link to it)
