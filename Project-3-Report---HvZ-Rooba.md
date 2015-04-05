@@ -1,4 +1,4 @@
-#1.0 Introduction
+##1.0 Introduction
 For the final project of the CSC 460 course, we teamed up with three other groups to create a game of tag using Roomba robotics. Each of the groups can now control a Roomba using a controller and some autonomous functions they wrote; their inputs are sent from a Command Basestation which communicates with each independent Roomba. 
 
 This page will cover the details of the game, an overview of the system as a whole, and implementation details of the basestation and our Roomba control system. Schematics of new integrations will be presented, however some aspects of the project leverage past work available on this repository. Details of these aspects will not be given, but appropriate links will be provided. 
@@ -9,7 +9,7 @@ As mentioned we collaborated to complete this project. Additional information ab
 - Paul and Jordan - (Link) 
 You may also find additional documentation on their Wiki pages. 
 
-#2.0 HvZ Game
+##2.0 HvZ Game
 HvZ, also known as Humans vs. Zombies is a variant of the common game of tag. Two Teams exist, the Humans, and the Zombies; we only had four players, so three start as humans, and one a zombie. Zombies attempt to catch the humans, doing so will convert them to a zombie. The game is over when all players have been 'infected', and become zombies. 
 
 In our system we choose to give humans 'guns', using IR emitters in a fashion similar to the first project (LINK) they can 'stun' zombies. Stunned zombies are not able to move for a period of time, given the human a chance to escape. Zombies cannot be 'killed', only 'stunned'.
@@ -20,9 +20,9 @@ Individual Roombas are controlled through autonomous functions such as wall dete
 
 <EMBED YOUTUBE VIDEO>
 
-#3.0 System Overview
+##3.0 System Overview
 
-#4.0 Base Station
+##4.0 Base Station
 
 ##4.1 Overview 
 
@@ -33,57 +33,57 @@ Individual Roombas are controlled through autonomous functions such as wall dete
 
 
 
-#5.0 Roomba Controller
+##5.0 Roomba Controller
 
-##5.1 Overview
+###5.1 Overview
 - Block diagram of system. 
 
-##5.2 Interfacing with the Roomba
+###5.2 Interfacing with the Roomba
 To interface with the Roomba, we used the onboard serial port intended for developers/hackers. Using the definitions of commands available on Neil's site (nrqm.ca), we created command packets and sent them over the wire to Roomba. In addition to communication, the developers port on board provides a power connection to the battery of the Roomba, allowing us to power the Arduino with the introduction of a small power regulating circuit. The subsections which follow detail the hardware connections and software needed to make these possible two interactions possible, for a complete guide to the interface check out the IRobot OpenInterface specification for the Create-2 <a href="http://www.irobot.com/~/media/MainSite/PDFs/About/STEM/Create/create_2_Open_Interface_Spec.pdf">here</a>. 
 
-###5.2.1 Powering the Arduino from the Roomba
+####5.2.1 Powering the Arduino from the Roomba
 The Roomba port provides five wires which collectively provide power and a UART channel for the Arduino. The power portion of connector provides an unregulated connection to the Roomba's battery, which will provide a voltage between 15-17V. To power the Arduino, we need to regulate the voltage to 5V; to do this we use a simple 7805 power regulator circuit, examples of which are available all over the web, but also available in the <a href="https://www.sparkfun.com/datasheets/Components/LM7805.pdf">datasheet</a>. See 'Fixed-Output Regulator' on page 7. With the regulator bread boarded, we connected the output to our Arduino development board's power pins. 
 
 The use of this simple power regulating circuit was sufficient for all operations of the system until we added a Servomotor. After a little research we found that the power connection fused with a 200mA resettable fused. If you plan to attach any servomotors to the Arduino a new power source will be needed. Our simple solution was to use a 'Portable Phone Charger', essentially a battery pack with a regulated 5V USB port like this <a href="http://www.goalzero.com/p/307/flip-10-recharger">one</a>. With this connected and providing up to a full Amp, one can power a additional components like Servomotors. 
 
-###5.2.2 Connecting the UART Channel
+####5.2.2 Connecting the UART Channel
 With power provided to the Arduino, we then 
 - Details regarding the specifications of the Roomba and the developer connection can be found in the detailed guide provided by the manufacturer (link to it)
 - Pinout diagram for connector
 - Our pin choices based on software
 - uart.cpp, uart.h
 
-#5.2.3 Sending Commands to the Roomba
+####5.2.3 Sending Commands to the Roomba
 
-#5.2.4 Receiving Sensor info from the Roomba
+####5.2.4 Receiving Sensor info from the Roomba
 
-#5.3 System tAsks
+###5.3 System tAsks
 
-#5.3.1 Communicating with the Base Station
+####5.3.1 Communicating with the Base Station
 - using the nRF24L01 radio as we did previously
 - Each roomba is given a unique id, but all receive on the same channel. 
 - Handling packets, comm
 
-#5.3.1 IR Emitter
+####5.3.1 IR Emitter
 - Past project work
 - How it integrates with the RTOS
-#5.3.2 IR Receiver
+####5.3.2 IR Receiver
 - Past project work
 - how it integrates with the RTOS
-#5.3.3 Servomotor
+####5.3.3 Servomotor
 - past work
 - What we did this time
 - how it integrates with the RTOS
 
-#6.0 System Intercommunications
+##6.0 System Intercommunications
 - We had to overcome how to broadcast to the whole group without needing to create more networking architecture over the radio. 
 - Fortunately, the radio provides UDP +TCP-Features
 
-#6.1 
+###6.1 
 
-#6.2 
+###6.2 
 
-#7.0 Conclusions and Recommendations. 
+##7.0 Conclusions and Recommendations. 
 
 
 
