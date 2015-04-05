@@ -6,6 +6,8 @@ Example Syntax:
 
 `code` goes in tildas. 
 
-snippets of code just need to be indented (4space) into the the page
+snippets of code just need to be indented (4space) into the the page, also needs a new line before and after the code snippet. 
+
     void function():
         test1.value = true;
+
