@@ -39,9 +39,13 @@ Individual Roombas are controlled through autonomous functions such as wall dete
 - Block diagram of system. 
 
 #5.2 Interfacing with the Roomba
-To interface with the Roomba, we used the onboard serial port intended for developers/hackers. Using the definitions of commands available on Neil's site (nrqm.ca), we created command packets and sent them over the wire to Roomba. In addition to communication, the developers port on board provides a power connection to the battery of the Roomba, allowing us to power the Arduino with the introduction of a small power regulating circuit. The subsections which follow detail the hardware connections and software needed to make these possible two interactions possible. 
+To interface with the Roomba, we used the onboard serial port intended for developers/hackers. Using the definitions of commands available on Neil's site (nrqm.ca), we created command packets and sent them over the wire to Roomba. In addition to communication, the developers port on board provides a power connection to the battery of the Roomba, allowing us to power the Arduino with the introduction of a small power regulating circuit. The subsections which follow detail the hardware connections and software needed to make these possible two interactions possible, for a complete guide to the interface check out the IRobot OpenInterface specification for the Create-2 <a href="http://www.irobot.com/~/media/MainSite/PDFs/About/STEM/Create/create_2_Open_Interface_Spec.pdf">here</a>. 
+
+#5.2.1 Port Specification
+The Roomba port provides five wires which collectively provide power and a UART channel for the Arduino.  
 
 #5.2.1 Powering the Arduino from the Roomba
+
 - What power does the Roomba provided, what does the Arduino need (5v)
 - What curcuit do we use to regulate this power
 - Circuit Diagram
