@@ -1,7 +1,21 @@
 #1.0 Introduction
+For the final project of the CSC 460 course, we teamed up with three other groups to create a game of tag using Roomba robotics. Each of the groups can now control a Roomba using a controller and some autonomous functions they wrote; their inputs are sent from a Command Basestation which communicates with each independent Roomba. 
 
+This page will cover the details of the game, an overview of the system as a whole, and implementation details of the basestation and our Roomba control system. Schematics of new integrations will be presented, however some aspects of the project leverage past work available on this repository. Details of these aspects will not be given, but appropriate links will be provided. 
+
+As mentioned we collaborated to complete this project. Additional information about the work of these can be found at the following repositories:
+- Simon and Scott - https://github.com/sdiemert/csc460
+- Brandon and Danny - (Link)
+- Paul and Jordan - (Link) 
+You may also find additional documentation on their Wiki pages. 
 
 #2.0 HvZ Game
+HvZ, also known as Humans vs. Zombies is a variant of the common game of tag. Two Teams exist, the Humans, and the Zombies; we only had four players, so three start as humans, and one a zombie. Zombies attempt to catch the humans, doing so will convert them to a zombie. The game is over when all players have been 'infected', and become zombies. 
+
+In our system we choose to give humans 'guns', using IR emitters in a fashion similar to the first project (LINK) they can 'stun' zombies. Stunned zombies are not able to move for a period of time, given the human a chance to escape. Zombies cannot be 'killed', only 'stunned'.
+
+When a human is tagged by a zombie, they lose their 'shield', a protective device we assumed they had at the start of the game. Upon a second tag by a zombie, a human 'turns', becoming a stunned zombie, later to become an active zombie player. 
+
 - Teams
 - Objectives
 - Start Conditions
