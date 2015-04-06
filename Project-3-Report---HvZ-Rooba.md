@@ -46,13 +46,18 @@ Each controller features a left and right two-axis joystick, as well as a center
 <img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_4.png">
 <br><i>Figure 4 - Controller Schematic</i>
 
-To avoid a mess of wires connecting all four controllers to the base station a hub was bread boarded to standardize the connections of controllers. The result was an eight pin connector which utilized seven pins to carry power to the controller, pins 0 and 1, and carry signals back to the hub, pins 3 through 7. pin 2 was not used. Below a wiring diagram is given for the Controller Hub; note the presence of pull-up resistors for each of the push button ports. A photo shown the complete assembled base station is also provided. 
+To avoid a mess of wires connecting all four controllers to the base station a hub was bread boarded to standardize the connections of controllers. The result was an eight pin connector which utilized seven pins to carry power to the controller, pins 0 and 1, and carry signals back to the hub, pins 3 through 7. pin 2 was not used. Below a wiring diagram is given for the Controller Hub; note the presence of pull-up resistors for each of the push button ports. 
 
 <img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_5.png">
 <br><i>Figure 5 - Controller Hub Schematic</i>
 
+A photo showing the Controller Hub, implemented on a breadboard, is below, followed by a photo of the complete base station.
+
 <img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_6.jpg">
-<br><i>Figure 6 - Photo of Complete Basestation</i>
+<br><i>Figure 6 - Photo of Controller Hub on Breadboard</i>
+
+<img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_7.jpg">
+<br><i>Figure 7 - Photo of Complete Basestation</i>
 
 ##5.0 Roomba Controller
 The Roomba Controller is the Arduino system mounted to each of the Roomba robots participating in the game. As mentioned previously, each of these systems are unique between the groups in terms of functionality, but share common functionality and code for many base functions such as serial communication or drivers for the IR emitter and receiver. 
