@@ -73,11 +73,11 @@ The use of this simple power regulating circuit was sufficient for all operation
 ####5.2.2 Connecting the UART Channel
 With power provided to the Arduino, we then hooked the UART Channel to the Arduino through TX1/RX1 on the development board. Detailed again in the Create2 OpenInterface specification mentioned and linked to earlier in this section are the specifics of the UART interface, but we present the few details we need to get started. The details mentioned below reference the contents of `uart.h`, `uart.cpp`, and other files with file names containing 'roomba'.
 
-The Roomba can be initially communicates at a 115200 baud rate, so we 
+The Roomba can be initially communicates at a 115,200 baud rate, so when we set up the connection with the Roomba in the `Roomba_Init()` function within `roomba.cpp`, we initialize our UART channel at that rate. In the examples provided by Neil, he drops the baud rate to 19200 immediately after connecting, this was done to mitigate the error rate in communication due to the clock accuracy of the micro-controller he used. The ATmega2560 can support 115200 without issue, so we continued to use this baud rate to make for fast communications with the Roomba. Be sure to check the limitations of your own micro-controller before assuming communication with the Roomba is being carried out with integrity.  
 
-- Details regarding the specifications of the Roomba and the developer connection can be found in the detailed guide provided by the manufacturer (link to it)
+Once the UART channel is configured, a `START` command and subsequent `SAFE` command needs to be issued to place the Roomba in its ready state. Below is the final initialization code for the Roomba.
 
-- uart.cpp, uart.h
+#INSERT Roomba_Init() Code snippet. 
 
 ####5.2.3 Sending Commands to the Roomba
 
