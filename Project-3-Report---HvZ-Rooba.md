@@ -70,18 +70,24 @@ The Roomba port provides five wires which collectively provide power and a UART 
 
 The use of this simple power regulating circuit was sufficient for all operations of the system until we added a Servomotor. After a little research we found that the power connection fused with a 200mA resettable fused. If you plan to attach any servomotors to the Arduino a new power source will be needed. Our simple solution was to use a 'Portable Phone Charger', essentially a battery pack with a regulated 5V USB port like this <a href="http://www.goalzero.com/p/307/flip-10-recharger">one</a>. With this connected and providing up to a full Amp, one can power a additional components like Servomotors. 
 
-####5.2.2 Connecting the UART Channel
+####5.2.2 Connecting the UART Channel and Initializing the Roomba
 With power provided to the Arduino, we then hooked the UART Channel to the Arduino through TX1/RX1 on the development board. Detailed again in the Create2 OpenInterface specification mentioned and linked to earlier in this section are the specifics of the UART interface, but we present the few details we need to get started. The details mentioned below reference the contents of `uart.h`, `uart.cpp`, and other files with file names containing 'roomba'.
 
 The Roomba can be initially communicates at a 115,200 baud rate, so when we set up the connection with the Roomba in the `Roomba_Init()` function within `roomba.cpp`, we initialize our UART channel at that rate. In the examples provided by Neil, he drops the baud rate to 19200 immediately after connecting, this was done to mitigate the error rate in communication due to the clock accuracy of the micro-controller he used. The ATmega2560 can support 115200 without issue, so we continued to use this baud rate to make for fast communications with the Roomba. Be sure to check the limitations of your own micro-controller before assuming communication with the Roomba is being carried out with integrity.  
 
-Once the UART channel is configured, a `START` command and subsequent `SAFE` command needs to be issued to place the Roomba in its ready state. Below is the final initialization code for the Roomba.
+Once the UART channel is configured, a `START` command and subsequent `SAFE` command needs to be issued to place the Roomba in its ready state. When all communication is complete the Arduino should send a final command, `STOP`; all command definitions are present in `roomba_spi.h`. Below is the final initialization code for the Roomba.
 
 #INSERT Roomba_Init() Code snippet. 
 
 ####5.2.3 Sending Commands to the Roomba
+With communication to the Roomba initialized one can issue commands to the Roomba for movement, the querying of its sensors, or playing music. Commands are issued to the Roomba first be sending an `OPCODE`, which specifies the command being issued, followed by a sequence of bytes which contains the arguments of the command. Again, one should refer to the OpenInterface specification for details beyond what we cover below. 
 
-####5.2.4 Receiving Sensor info from the Roomba
+Instructing the Roomba to drive is identical to the past project, we simply provide the 
+
+Receiving Sensor info from the Roomba
+
+####5.2.4 Defeating the Failsafes of the Roomba
+The Roomba itself has a number of failsafes to ensure its safe operation within a home. This includes the ability to detect stairs, when it has been lifted off the ground, or is about to pass one of the invisible boundaries which can be set up. During operation in the home, these failsafes provide assurances to the safety of owners and mitigates damage to the unit; unfortunately, none of these features are useful when you as an operator want total control of the bot during a round of Humans vs Zombies where a sturdy bump against a wall or opponent could land you in a failsafe mode. To defeat the fail-safes we introduced the `SAFE` command at the start of each command; this forces the Roomba to ignore its fail-safe until it is activated again, or another is. 
 
 ###5.3 System tAsks
 
