@@ -1,5 +1,5 @@
 ##1.0 Introduction
-For the final project of the CSC 460 course, we teamed up with three other groups to create a game of tag using Roomba robotics. Each of the groups can now control a Roomba using a controller and some autonomous functions they wrote; their inputs are sent from a Command Basestation which communicates with each independent Roomba. 
+For the final project of the CSC 460 course, we teamed up with three other groups to create a game of tag using IRobot's Create2 robot, a develop/hacker targeted version of the Roomba cleaning robot. Each of the groups can now control a Roomba using a controller and some autonomous functions they wrote; their inputs are sent from a Command Basestation which communicates with each independent Roomba. 
 
 This page will cover the details of the game, an overview of the system as a whole, and implementation details of the basestation and our Roomba control system. Schematics of new integrations will be presented, however some aspects of the project leverage past work available on this repository. Details of these aspects will not be given, but appropriate links will be provided. 
 
@@ -35,20 +35,24 @@ To allow all three teams to communicate with their Roomba we created a single ba
 The sections which follow will outline the implementation details of base station and how it communications user input to the Roombas at a high level. Details of the communication protocols used can be found in Section 6.0.
 
 ##4.1 Overview 
-With four teams playing the game at the same time, a total of 8 two-axis joysticks and 4 push buttons had to be interfaced with. In addition, a nRF24L01 Radio was needed to communicate with the Roombas, and a handful of LEDs were included for debugging and game state indication. Below a high level block diagram is given in Figure X. 
+With four teams playing the game at the same time, a total of 8 two-axis joysticks and 4 push buttons had to be interfaced with. In addition, a nRF24L01 Radio was needed to communicate with the Roombas, and a handful of LEDs were included for debugging and game state indication. Below a high level block diagram is given in Figure 3. 
 
-#INSERT Overview Diagram
+<img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_3.png">
+<br><i>Figure 3 - High Level Block Basestation System</i>
 
 ##4.2 Controllers + Controller Hub
 Each controller features a left and right two-axis joystick, as well as a center push button for user input. To show that power has been correctly connected to the controller a LED indicator is also present. Below a breakdown of the controllers components and wiring is given. 
 
-#Insert Controller Wiring Diagram
+<img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_4.png">
+<br><i>Figure 4 - Controller Schematic</i>
 
 To avoid a mess of wires connecting all four controllers to the base station a hub was bread boarded to standardize the connections of controllers. The result was an eight pin connector which utilized seven pins to carry power to the controller, pins 0 and 1, and carry signals back to the hub, pins 3 through 7. pin 2 was not used. Below a wiring diagram is given for the Controller Hub. A photo shown the complete assembled base station is also provided. 
 
-#insert Hub wiring diagram
+<img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_5.png">
+<br><i>Figure 5 - Controller Schematic</i>
 
-#insert basestation photo
+<img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_6.jpg">
+<br><i>Figure 5 - Photo of Complete Basestation</i>
 
 ##5.0 Roomba Controller
 The Roomba Controller is the Arduino system mounted to each of the Roomba robots participating in the game. As mentioned previously, each of these systems are unique between the groups in terms of functionality, but share common functionality and code for many base functions such as serial communication or drivers for the IR emitter and receiver. 
@@ -58,7 +62,8 @@ The subsections which follow will provide an overview of the system and its peri
 ###5.1 Overview
 The Roomba Controller integrates both sets of peripherals from the past two projects, this includes the nRF24L01 2.4GHz Radio, IR Emitter and Receiver, a Servomotor, and of course the new component, the Roomba itself. Below in Figure X a high-level block diagram for the system is given. 
 
-#INSERT OVERVIEW DIAGRAM
+<img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_7.png">
+<br><i>Figure 7 - High level diagram of Roomba Controller System</i>
 
 Below in Figures X through Y the wiring of each component to the Arduino is provided for reference in recreating the system. 
 
