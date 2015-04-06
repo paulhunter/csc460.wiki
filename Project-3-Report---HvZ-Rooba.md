@@ -29,7 +29,8 @@ The system itself contains five independent Arduino systems, four Roombas, and f
 ##4.0 Base Station
 To allow all three teams to communicate with their Roomba we created a single base station system which communications with all Roombas. The system interfaces with four custom built dual joystick controllers which feature a single push button, a photo of one of these controllers is shown below. 
 
-#INSERT CONTROLLER PIC
+<img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_2.png">
+<br><i>Figure 2 - Photo of Custom Two Joystick Controller</i>
 
 The sections which follow will outline the implementation details of base station and how it communications user input to the Roombas at a high level. Details of the communication protocols used can be found in Section 6.0.
 
