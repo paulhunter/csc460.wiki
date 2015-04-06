@@ -65,7 +65,7 @@ The Roomba Controller is the Arduino system mounted to each of the Roomba robots
 The subsections which follow will provide an overview of the system and its peripherals, before diving into the novel implementation details needed to complete the system.
 
 ###5.1 Overview
-The Roomba Controller integrates both sets of peripherals from the past two projects, this includes the nRF24L01 2.4GHz Radio, IR Emitter and Receiver, a Servomotor, and of course the new component, the Roomba itself. Below in Figure X a high-level block diagram for the system is given. 
+The Roomba Controller integrates both sets of peripherals from the past two projects, this includes the nRF24L01 2.4GHz Radio, IR Emitter and Receiver, a Servomotor, and of course the new component, the Roomba itself. Below in Figure 8 a high-level block diagram for the system is given. 
 
 <img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_8.png">
 <br><i>Figure 8 - High Level diagram of Roomba Controller System</i>
