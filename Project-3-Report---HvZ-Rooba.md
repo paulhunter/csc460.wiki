@@ -14,7 +14,7 @@ HvZ, also known as Humans vs. Zombies is a variant of the common game of tag. Tw
 
 In our system we choose to give humans 'guns', using IR emitters in a fashion similar to the first project (LINK) they can 'stun' zombies. Stunned zombies are not able to move for a period of time, given the human a chance to escape. Zombies cannot be 'killed', only 'stunned'.
 
-When a human is tagged by a zombie, they lose their 'shield', a protective device we assumed they had at the start of the game. Upon a second tag by a zombie, a human 'turns', becoming a stunned zombie, later to become an active zombie player. 
+When a human is tagged by a zombie, they lose their 'shield', a protective device we assumed they had at the start of the game. Upon a second tag by a zombie, a human 'turns', becoming a stunned zombie, later to become an active zombie player. Initially we thought to have zombies bump into humans to tag them, but later we simply gave them a 'gun' also. 
 
 Individual Roombas are controlled through autonomous functions such as wall detection, which were written or integrated by each of the teams. In addition, a common base station element allows each team to use a two joystick controller with a single push button. A video below shows a demo of the system. 
 
@@ -23,8 +23,18 @@ Individual Roombas are controlled through autonomous functions such as wall dete
 ##3.0 System Overview
 
 ##4.0 Base Station
+To allow all three teams to communicate with their Roomba we created a single base station system which communications with all Roombas. The system interfaces with four custom built dual joystick controllers which feature a single push button, a photo of one of these controllers is shown below. 
+
+#INSERT CONTROLLER PIC
+
+The sections which follow will outline the implementation details of base station and how it communications user input to the Roombas at a high level. Details of the communication protocols used can be found in Section 6.0.
 
 ##4.1 Overview 
+With four teams playing the game at the same time, a total of 8 two-axis joysticks and 4 push buttons had to be interfaced with. In addition, a nRF24L01 Radio was needed to communicate with the Roombas, and a handful of LEDs were included for debugging and game state indication. Below a high level block diagram is given in Figure X. 
+
+#INSERT Overview Diagram
+
+
 
 ##4.2 Controllers
 - Wire diagram
@@ -34,9 +44,18 @@ Individual Roombas are controlled through autonomous functions such as wall dete
 
 
 ##5.0 Roomba Controller
+The Roomba Controller is the Arduino system mounted to each of the Roomba robots participating in the game. As mentioned previously, each of these systems are unique between the groups in terms of functionality, but share common functionality and code for many base functions such as serial communication or drivers for the IR emitter and receiver. 
+
+The subsections which follow will provide an overview of the system and its peripherals, before diving into the novel implementation details needed to complete the system.
 
 ###5.1 Overview
-- Block diagram of system. 
+The Roomba Controller integrates both sets of peripherals from the past two projects, this includes the nRF24L01 2.4GHz Radio, IR Emitter and Receiver, a Servomotor, and of course the new component, the Roomba itself. Below in Figure X a high-level block diagram for the system is given. 
+
+#INSERT OVERVIEW DIAGRAM
+
+Below in Figures X through Y the wiring of each component to the Arduino is provided for reference in recreating the system. 
+
+#INSERT Wiring Figures
 
 ###5.2 Interfacing with the Roomba
 To interface with the Roomba, we used the onboard serial port intended for developers/hackers. Using the definitions of commands available on Neil's site (nrqm.ca), we created command packets and sent them over the wire to Roomba. In addition to communication, the developers port on board provides a power connection to the battery of the Roomba, allowing us to power the Arduino with the introduction of a small power regulating circuit. The subsections which follow detail the hardware connections and software needed to make these possible two interactions possible, for a complete guide to the interface check out the IRobot OpenInterface specification for the Create-2 <a href="http://www.irobot.com/~/media/MainSite/PDFs/About/STEM/Create/create_2_Open_Interface_Spec.pdf">here</a>. 
