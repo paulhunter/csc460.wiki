@@ -67,12 +67,15 @@ The subsections which follow will provide an overview of the system and its peri
 ###5.1 Overview
 The Roomba Controller integrates both sets of peripherals from the past two projects, this includes the nRF24L01 2.4GHz Radio, IR Emitter and Receiver, a Servomotor, and of course the new component, the Roomba itself. Below in Figure X a high-level block diagram for the system is given. 
 
-<img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_8.jpg">
-<br><i>Figure 8 - High level diagram of Roomba Controller System</i>
+<img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_8.png">
+<br><i>Figure 8 - High Level diagram of Roomba Controller System</i>
 
-Below in Figures X through Y the wiring of each component to the Arduino is provided for reference in recreating the system. 
+Below in Figure 9 a pinout for the Arduino development board to each of the peripherals is given. Details for the pins of each component can be found in our past reports in which they were introduced for the first time. 
 
-#INSERT Wiring Figures
+<img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_9.png">
+<br><i>Figure 9 - Pinout of Arduino for Roomba Controller System</i>
+
+#JUSTIN, create and push figure_9.png 
 
 ###5.2 Interfacing with the Roomba
 To interface with the Roomba, we used the onboard serial port intended for developers/hackers. Using the definitions of commands available on Neil's site (nrqm.ca), we created command packets and sent them over the wire to Roomba. In addition to communication, the developers port on board provides a power connection to the battery of the Roomba, allowing us to power the Arduino with the introduction of a small power regulating circuit. The subsections which follow detail the hardware connections and software needed to make these possible two interactions possible, for a complete guide to the interface check out the IRobot OpenInterface specification for the Create-2 <a href="http://www.irobot.com/~/media/MainSite/PDFs/About/STEM/Create/create_2_Open_Interface_Spec.pdf">here</a>. 
@@ -127,18 +130,24 @@ With each of the new aspects of the Roomba control prototyped, we integrated thi
 - See the sections above regarding power. 
 - how it integrates with the RTOS
 
+#JUSTIN, mention any problems you can into in here as well. 
+
 ##6.0 System Intercommunications
+#Justin, take a stab at this, we can add whatever is missing tomorrow at the demo. 
+
 - We had to overcome how to broadcast to the whole group without needing to create more networking architecture over the radio. 
 - Fortunately, the radio provides UDP +TCP-Features
+- How does all the game logic get passed around etc. 
 
 ###6.1 
 
 ###6.2 
 
 ##7.0 Conclusions and Recommendations. 
+- Anything?
 
 
-
+#REMOVE WHATS BELOW AFTER FINAL DRAFT
 Example Syntax:
 <img src="https://github.com/paulhunter/csc460/blob/master/P2_TTA/images/figure_1.png">
 <br><i>Figure 1 - High Level Block Diagram of Control Basestation</i>
