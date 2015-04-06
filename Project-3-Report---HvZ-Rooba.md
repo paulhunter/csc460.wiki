@@ -82,14 +82,18 @@ Once the UART channel is configured, a `START` command and subsequent `SAFE` com
 ####5.2.3 Sending Commands to the Roomba
 With communication to the Roomba initialized one can issue commands to the Roomba for movement, the querying of its sensors, or playing music. Commands are issued to the Roomba first be sending an `OPCODE`, which specifies the command being issued, followed by a sequence of bytes which contains the arguments of the command. Again, one should refer to the OpenInterface specification for details beyond what we cover below. 
 
-Instructing the Roomba to drive is identical to the past project, we simply provide the 
+#####5.2.3.1 Movement
+Instructing the Roomba to drive is identical to the past project, we simply provide the `DRIVE` opcode followed by the 16 bit values for velocity and radius of travel. For more information refer to our Project 2 page. 
 
-Receiving Sensor info from the Roomba
+#####5.2.3.1 Sensors
+In order to use the onboard sensors of the Roomba, we have to query the machine. This is done by sending the `SENSORS` opcode, followed by a 'group' identifier. The Roomba places each of its various sensors used during operation and charging under a number of 'groups', these groups have to be queried together, its not possible to ask the Roomba for a single sensor value. Detailed information regarding the groups of sensor values can be found in the OpenInterface Specification. 
+
+Receiving Sensor info from the Roomba is made simple by the past work of Neil; Included in `roomba.cpp` is `Roomba_UpdateSensorPacket()` method which handles the sending of the request for sensors values and the subsequent processing of the returned values into a convenient `roomba_sensor_data_t` structure.  
 
 ####5.2.4 Defeating the Failsafes of the Roomba
-The Roomba itself has a number of failsafes to ensure its safe operation within a home. This includes the ability to detect stairs, when it has been lifted off the ground, or is about to pass one of the invisible boundaries which can be set up. During operation in the home, these failsafes provide assurances to the safety of owners and mitigates damage to the unit; unfortunately, none of these features are useful when you as an operator want total control of the bot during a round of Humans vs Zombies where a sturdy bump against a wall or opponent could land you in a failsafe mode. To defeat the fail-safes we introduced the `SAFE` command at the start of each command; this forces the Roomba to ignore its fail-safe until it is activated again, or another is. 
+The Roomba itself has a number of failsafes to ensure its safe operation within a home. This includes the ability to detect stairs, when it has been lifted off the ground, or is about to pass one of the invisible boundaries which can be set up. During operation in the home, these failsafes provide assurances to the safety of owners and mitigates damage to the unit; unfortunately, none of these features are useful when you as an operator want total control of the bot during a round of Humans vs Zombies where a sturdy bump against a wall or opponent could land you in a failsafe mode. To defeat the fail-safes we introduced the `SAFE` command at the start of each command; this forces the Roomba to ignore its fail-safe until it is activated again, or another is triggered. 
 
-###5.3 System tAsks
+###5.3 System Tasks
 
 ####5.3.1 Communicating with the Base Station
 - using the nRF24L01 radio as we did previously
