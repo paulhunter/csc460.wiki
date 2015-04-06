@@ -52,7 +52,7 @@ To avoid a mess of wires connecting all four controllers to the base station a h
 <br><i>Figure 5 - Controller Schematic</i>
 
 <img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_6.jpg">
-<br><i>Figure 5 - Photo of Complete Basestation</i>
+<br><i>Figure 6 - Photo of Complete Basestation</i>
 
 ##5.0 Roomba Controller
 The Roomba Controller is the Arduino system mounted to each of the Roomba robots participating in the game. As mentioned previously, each of these systems are unique between the groups in terms of functionality, but share common functionality and code for many base functions such as serial communication or drivers for the IR emitter and receiver. 
