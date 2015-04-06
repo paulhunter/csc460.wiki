@@ -41,15 +41,15 @@ With four teams playing the game at the same time, a total of 8 two-axis joystic
 <br><i>Figure 3 - High Level Block Basestation System</i>
 
 ##4.2 Controllers + Controller Hub
-Each controller features a left and right two-axis joystick, as well as a center push button for user input. To show that power has been correctly connected to the controller a LED indicator is also present. Below a breakdown of the controllers components and wiring is given. 
+Each controller features a left and right two-axis joystick, as well as a center push button for user input. To show that power has been correctly connected to the controller a LED indicator is also present. Below a breakdown of the controllers components and wiring is given; note that the pull-up resistor is not present for the push button. 
 
 <img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_4.png">
 <br><i>Figure 4 - Controller Schematic</i>
 
-To avoid a mess of wires connecting all four controllers to the base station a hub was bread boarded to standardize the connections of controllers. The result was an eight pin connector which utilized seven pins to carry power to the controller, pins 0 and 1, and carry signals back to the hub, pins 3 through 7. pin 2 was not used. Below a wiring diagram is given for the Controller Hub. A photo shown the complete assembled base station is also provided. 
+To avoid a mess of wires connecting all four controllers to the base station a hub was bread boarded to standardize the connections of controllers. The result was an eight pin connector which utilized seven pins to carry power to the controller, pins 0 and 1, and carry signals back to the hub, pins 3 through 7. pin 2 was not used. Below a wiring diagram is given for the Controller Hub; note the presence of pull-up resistors for each of the push button ports. A photo shown the complete assembled base station is also provided. 
 
 <img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_5.png">
-<br><i>Figure 5 - Controller Schematic</i>
+<br><i>Figure 5 - Controller Hub Schematic</i>
 
 <img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_6.jpg">
 <br><i>Figure 6 - Photo of Complete Basestation</i>
