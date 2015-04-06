@@ -51,7 +51,7 @@ To avoid a mess of wires connecting all four controllers to the base station a h
 <img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_5.png">
 <br><i>Figure 5 - Controller Hub Schematic</i>
 
-A photo showing the Controller Hub, implemented on a breadboard, is below, followed by a photo of the complete base station.
+A photo showing the Controller Hub, implemented on a breadboard, is below, followed by a photo of the complete base station. As can be seen we used segments of Ethernet cable and small sectors of matrix board to create the connectors at either end. 
 
 <img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_6.jpg">
 <br><i>Figure 6 - Photo of Controller Hub on Breadboard</i>
@@ -67,8 +67,8 @@ The subsections which follow will provide an overview of the system and its peri
 ###5.1 Overview
 The Roomba Controller integrates both sets of peripherals from the past two projects, this includes the nRF24L01 2.4GHz Radio, IR Emitter and Receiver, a Servomotor, and of course the new component, the Roomba itself. Below in Figure X a high-level block diagram for the system is given. 
 
-<img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_7.png">
-<br><i>Figure 7 - High level diagram of Roomba Controller System</i>
+<img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_8.png">
+<br><i>Figure 8 - High level diagram of Roomba Controller System</i>
 
 Below in Figures X through Y the wiring of each component to the Arduino is provided for reference in recreating the system. 
 
