@@ -21,9 +21,10 @@ Individual Roombas are controlled through autonomous functions such as wall dete
 <EMBED YOUTUBE VIDEO>
 
 ##3.0 System Overview
-The system itself contains five independent Arduino systems, four Roombas, and four custom controllers. A high level block diagram of the system is given below in Figure X. All communication between Arduinos are wireless. Currently the Basestation coordinates all aspects of game play, the individual agents within the game can be through of as slaves. 
+The system itself contains five independent Arduino systems, four Roombas, and four custom controllers. All communication between Arduinos are wireless. Currently the Basestation coordinates all aspects of game play, the individual agents within the game can be thought of as slaves. A high level block diagram of the system is given below in Figure 1.
 
-#INSERT Block Diagram
+<img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_1.png">
+<br><i>Figure 1 - High Level Block Diagram of HvZ Roomba System</i>
 
 ##4.0 Base Station
 To allow all three teams to communicate with their Roomba we created a single base station system which communications with all Roombas. The system interfaces with four custom built dual joystick controllers which feature a single push button, a photo of one of these controllers is shown below. 
