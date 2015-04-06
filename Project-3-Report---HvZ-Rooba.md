@@ -94,6 +94,9 @@ Receiving Sensor info from the Roomba is made simple by the past work of Neil; I
 The Roomba itself has a number of failsafes to ensure its safe operation within a home. This includes the ability to detect stairs, when it has been lifted off the ground, or is about to pass one of the invisible boundaries which can be set up. During operation in the home, these failsafes provide assurances to the safety of owners and mitigates damage to the unit; unfortunately, none of these features are useful when you as an operator want total control of the bot during a round of Humans vs Zombies where a sturdy bump against a wall or opponent could land you in a failsafe mode. To defeat the fail-safes we introduced the `SAFE` command at the start of each command; this forces the Roomba to ignore its fail-safe until it is activated again, or another is triggered. 
 
 ###5.3 System Tasks
+With each of the new aspects of the Roomba control prototyped, we integrated this functionality with the other requirements of the Roomba Controller into the following task scheme which was executed by the RTOS created in the last project. 
+
+#JUSTIN Insert your task definitions, use subsequent subsections to explain these functionalities. 
 
 ####5.3.1 Communicating with the Base Station
 - using the nRF24L01 radio as we did previously
