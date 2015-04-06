@@ -12,7 +12,7 @@ You may also find additional documentation on their Wiki pages.
 ##2.0 HvZ Game
 HvZ, also known as Humans vs. Zombies is a variant of the common game of tag. Two Teams exist, the Humans, and the Zombies; we only had four players, so three start as humans, and one a zombie. Zombies attempt to catch the humans, doing so will convert them to a zombie. The game is over when all players have been 'infected', and become zombies. 
 
-In our system we choose to give humans 'guns', using IR emitters in a fashion similar to the first project (LINK) they can 'stun' zombies. Stunned zombies are not able to move for a period of time, given the human a chance to escape. Zombies cannot be 'killed', only 'stunned'.
+In our system we choose to give humans 'guns', using IR emitters in a fashion similar to the first project (LINK) they can 'stun' zombies. Stunned zombies are not able to move for a period of time, given the human a chance to escape. Zombies cannot be 'killed', only 'stunned', the duration of their stun is increased with each 'stun'.
 
 When a human is tagged by a zombie, they lose their 'shield', a protective device we assumed they had at the start of the game. Upon a second tag by a zombie, a human 'turns', becoming a stunned zombie, later to become an active zombie player. Initially we thought to have zombies bump into humans to tag them, but later we simply gave them a 'gun' also. 
 
@@ -21,6 +21,9 @@ Individual Roombas are controlled through autonomous functions such as wall dete
 <EMBED YOUTUBE VIDEO>
 
 ##3.0 System Overview
+The system itself contains five independent Arduino systems, four Roombas, and four custom controllers. A high level block diagram of the system is given below in Figure X. All communication between Arduinos are wireless. Currently the Basestation coordinates all aspects of game play, the individual agents within the game can be through of as slaves. 
+
+#INSERT Block Diagram
 
 ##4.0 Base Station
 To allow all three teams to communicate with their Roomba we created a single base station system which communications with all Roombas. The system interfaces with four custom built dual joystick controllers which feature a single push button, a photo of one of these controllers is shown below. 
@@ -34,14 +37,16 @@ With four teams playing the game at the same time, a total of 8 two-axis joystic
 
 #INSERT Overview Diagram
 
+##4.2 Controllers + Controller Hub
+Each controller features a left and right two-axis joystick, as well as a center push button for user input. To show that power has been correctly connected to the controller a LED indicator is also present. Below a breakdown of the controllers components and wiring is given. 
 
+#Insert Controller Wiring Diagram
 
-##4.2 Controllers
-- Wire diagram
-- Photos
-- Extensibility. 
+To avoid a mess of wires connecting all four controllers to the base station a hub was bread boarded to standardize the connections of controllers. The result was an eight pin connector which utilized seven pins to carry power to the controller, pins 0 and 1, and carry signals back to the hub, pins 3 through 7. pin 2 was not used. Below a wiring diagram is given for the Controller Hub. A photo shown the complete assembled base station is also provided. 
 
+#insert Hub wiring diagram
 
+#insert basestation photo
 
 ##5.0 Roomba Controller
 The Roomba Controller is the Arduino system mounted to each of the Roomba robots participating in the game. As mentioned previously, each of these systems are unique between the groups in terms of functionality, but share common functionality and code for many base functions such as serial communication or drivers for the IR emitter and receiver. 
