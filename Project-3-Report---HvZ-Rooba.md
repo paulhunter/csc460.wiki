@@ -71,10 +71,12 @@ The Roomba port provides five wires which collectively provide power and a UART 
 The use of this simple power regulating circuit was sufficient for all operations of the system until we added a Servomotor. After a little research we found that the power connection fused with a 200mA resettable fused. If you plan to attach any servomotors to the Arduino a new power source will be needed. Our simple solution was to use a 'Portable Phone Charger', essentially a battery pack with a regulated 5V USB port like this <a href="http://www.goalzero.com/p/307/flip-10-recharger">one</a>. With this connected and providing up to a full Amp, one can power a additional components like Servomotors. 
 
 ####5.2.2 Connecting the UART Channel
-With power provided to the Arduino, we then 
+With power provided to the Arduino, we then hooked the UART Channel to the Arduino through TX1/RX1 on the development board. Detailed again in the Create2 OpenInterface specification mentioned and linked to earlier in this section are the specifics of the UART interface, but we present the few details we need to get started. The details mentioned below reference the contents of `uart.h`, `uart.cpp`, and other files with file names containing 'roomba'.
+
+The Roomba can be initially communicates at a 115200 baud rate, so we 
+
 - Details regarding the specifications of the Roomba and the developer connection can be found in the detailed guide provided by the manufacturer (link to it)
-- Pinout diagram for connector
-- Our pin choices based on software
+
 - uart.cpp, uart.h
 
 ####5.2.3 Sending Commands to the Roomba
@@ -97,6 +99,7 @@ With power provided to the Arduino, we then
 ####5.3.3 Servomotor
 - past work
 - What we did this time
+- See the sections above regarding power. 
 - how it integrates with the RTOS
 
 ##6.0 System Intercommunications
