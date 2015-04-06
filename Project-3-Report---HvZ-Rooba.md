@@ -3,7 +3,7 @@ For the final project of the CSC 460 course, we teamed up with three other group
 
 This page will cover the details of the game, an overview of the system as a whole, and implementation details of the basestation and our Roomba control system. Schematics of new integrations will be presented, however some aspects of the project leverage past work available on this repository. Details of these aspects will not be given, but appropriate links will be provided. 
 
-As mentioned we collaborated to complete this project. Additional information about the work of these can be found at the following repositories:
+As mentioned we collaborated to complete this project. Additional information about the work of these groups can be found at the following repositories:
 - Simon and Scott - https://github.com/sdiemert/csc460
 - Brandon and Danny - (Link)
 - Paul and Jordan - (Link) 
