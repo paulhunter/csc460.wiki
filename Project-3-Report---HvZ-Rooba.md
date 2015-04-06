@@ -5,9 +5,10 @@ This page will cover the details of the game, an overview of the system as a who
 
 As mentioned we collaborated to complete this project. Additional information about the work of these groups can be found at the following repositories:
 - Simon and Scott - https://github.com/sdiemert/csc460
-- Brandon and Danny - (Link)
-- Paul and Jordan - (Link) 
-You may also find additional documentation on their Wiki pages. 
+- Brandon and Danny - https://github.com/bjacklyn/
+- Paul and Jordan - https://github.com/paulmoon/csc460
+
+You _may_ also find additional documentation on their Wiki pages, but it may also not exist online. 
 
 ##2.0 HvZ Game
 HvZ, also known as Humans vs. Zombies is a variant of the common game of tag. Two Teams exist, the Humans, and the Zombies; we only had four players, so three start as humans, and one a zombie. Zombies attempt to catch the humans, doing so will convert them to a zombie. The game is over when all players have been 'infected', and become zombies. 
