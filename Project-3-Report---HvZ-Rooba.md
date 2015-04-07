@@ -199,14 +199,35 @@ As stated before, the round robin task `update_radio_state` will receive a packe
         spinning = 0;
     }
 
-This system level task can last from 0 - 2300 microseconds to create the proper signal for the servomotor. This system level task cannot be spawned if there is already a spawned task rotating the servomotor. Initially the servomotor was going to be connected to one of the timers built into the ATMega2560, but since the task never lasted more than 2300 microseconds we decided to use the built in delay functions found in `<util/delay.h>`. One major problem found during testing was that the circuit connecting the Arduino board to the Roomba power supply did not generate enough power for the additional servomotor. This is further explained in the section 5.2.1 Powering the Arduino from the Roomba.
+This system level task can last from 0 - 2300 microseconds to create the proper signal for the servomotor. This system level task cannot be spawned if there is already a spawned task rotating the servomotor. Initially the servomotor was going to be connected to one of the timers built into the ATMega2560, but since the task never lasted more than 2300 microseconds we decided to use the built in delay functions found in `<util/delay.h>`. One major problem found during testing was that the circuit connecting the Arduino board to the Roomba power supply did not generate enough power for the additional servomotor. This is further explained in [Section 5.2.1 Powering the Arduino from the Roomba](https://github.com/paulhunter/csc460/wiki/Project-3-Report---HvZ-Rooba#521-powering-the-arduino-from-the-roomba)
 
-- past work
-- What we did this time
-- See the sections above regarding power. 
-- how it integrates with the RTOS
+As this task runs with system level priority, it is never interrupted by any other task. It is dangerous to have a system level task using the built-in `delay_us` function because it will block all other tasks from running for that period of time. We allowed this to happen in our system because the function `Servo_Rotate` guaranteed to never delay for more than 2300 microseconds.
 
 ####5.3.4 Collision Detection and Music
+To add a variety of autonomy to the system, collision detection was implemented. Using Neil's code found in `roomba.cpp` and `roomba.h`, we queried for the external sensor data to determine if the front Roomba bumpers had collided with anything. Specifically, when querying for external sensor data through the Open Interface serial protocol, we receive back ten bytes for various sensor values. Looking at the first byte, the 3 most significant bits contain no information. The 5 least significant bits contain sensor information for: wheeldrop caster, wheeldrop left, wheeldrop right, bump left, and bump right. If any of these sensors are triggered, the corresponding bit is flipped to 1. 
+
+# Byte diagram of sensor data
+
+A periodic task was setup to query for sensor data every 60 ticks, with a worst case execution time of 50 ticks. The task checks if either the bump left or bump right bit was flipped to 1, and if so plays specific music and switches it's internal mode from USER mode to RAGE mode. In our semi autonomous system, USER mode allows the user to control the Roomba via the joystick on the base station. In RAGE mode, the Roomba takes control and charges at any unsuspecting Roomba's in its path. Therefore, if the Roomba ever detects a collision in front of itself, it will go into RAGE mode for 7 radio packets and charge forward. 
+
+Since periodic tasks would cause an error in our RTOS if they did not complete on time, we had to add a timeout when querying for sensor data. We found it could take between 15ms to 40ms to complete sensor querying, although there were instances where the Roomba never responded back. To ensure we never error during runtime, we added a timeout of 40ms when querying for sensor data, which would simply return 0 if the timeout occured.
+
+We also managed to load personal music onto the Roomba and play it when a collision occured. To load music onto the Roomba, we used the files `roomba_music.cpp` and `roomba_music.h` provided by Jordan and Paul. Further documentation on music can be found in there report located [here](https://github.com/paulmoon/csc460). We loaded a set of notes onto the Roomba during initialization that could be played by specifying the song number through the Open Interface protocol. The music loaded onto the Roomba was the 1-Up sound from Super Mario. An example of this music is found [here](https://www.youtube.com/watch?v=1GESmPxKv1k). 
+
+    void load_music()
+    {
+        roomba_music_song_t roomba_song;
+        roomba_song.len = 0;
+        roomba_song.song_num = 1;
+
+        Roomba_Music_add_note(&roomba_song, 64, 9);
+        Roomba_Music_add_note(&roomba_song, 67, 9);
+        Roomba_Music_add_note(&roomba_song, 76, 9);
+        Roomba_Music_add_note(&roomba_song, 72, 9);
+        Roomba_Music_add_note(&roomba_song, 74, 9);
+        Roomba_Music_add_note(&roomba_song, 79, 9);
+        Roomba_Music_load_song(&roomba_song);
+    }
 
 #JUSTIN, mention any problems you can into in here as well. 
 
