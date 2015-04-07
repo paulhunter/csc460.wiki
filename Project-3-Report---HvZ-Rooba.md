@@ -93,7 +93,6 @@ The Roomba can be initially communicates at a 115,200 baud rate, so when we set 
 
 Once the UART channel is configured, a `START` command and subsequent `SAFE` command needs to be issued to place the Roomba in its ready state. When all communication is complete the Arduino should send a final command, `STOP`; all command definitions are present in `roomba_spi.h`. Below is the final initialization code for the Roomba.
 
-
     void Roomba_Init()
     {
    	    ROOMBA_DD_DDR |= 1<<ROOMBA_DD_PIN;
@@ -129,10 +128,10 @@ Once the UART channel is configured, a `START` command and subsequent `SAFE` com
     } 
 
 ####5.2.3 Sending Commands to the Roomba
-With communication to the Roomba initialized one can issue commands to the Roomba for movement, the querying of its sensors, or playing music. Commands are issued to the Roomba first be sending an `OPCODE`, which specifies the command being issued, followed by a sequence of bytes which contains the arguments of the command. Again, one should refer to the OpenInterface specification for details beyond what we cover below. 
+Once communication to the Roomba is initialized, we can issue the following commands to the Roomba: movement, sensor queries, and music playing. Commands are issued to the Roomba first by sending an `OPCODE`, which specifies the command being issued, followed by a sequence of bytes which contains the arguments of the command. Again, one should refer to the OpenInterface specification for details beyond what we cover below. 
 
 #####5.2.3.1 Movement
-Instructing the Roomba to drive is identical to the past project, we simply provide the `DRIVE` opcode followed by the 16 bit values for velocity and radius of travel. For more information refer to our Project 2 page. 
+Instructing the Roomba to drive is identical to the past project; we simply provide the `DRIVE` opcode followed by the 16 bit values for velocity and radius of travel. For more information refer to our Project 2 page. 
 
 #####5.2.3.1 Sensors
 In order to use the onboard sensors of the Roomba, we have to query the machine. This is done by sending the `SENSORS` opcode, followed by a 'group' identifier. The Roomba places each of its various sensors used during operation and charging under a number of 'groups', these groups have to be queried together, its not possible to ask the Roomba for a single sensor value. Detailed information regarding the groups of sensor values can be found in the OpenInterface Specification. 
@@ -145,9 +144,27 @@ The Roomba itself has a number of failsafes to ensure its safe operation within 
 ###5.3 System Tasks
 With each of the new aspects of the Roomba control prototyped, we integrated this functionality with the other requirements of the Roomba Controller into the following task scheme which was executed by the RTOS created in the last project. 
 
-#JUSTIN Insert your task definitions, use subsequent subsections to explain these functionalities. 
+To summarize our past report on the RTOS, we can create three possible tasks with our RTOS: system, periodic, and round robin. System tasks have the highest priority, and cannot be preempted by any other task. Periodic tasks run every n ticks, and must have completed by a provided worst case execution time or else the RTOS will throw an error. Finally, round robin tasks have the lowest priority, and run for a quantum of ticks before switching to the next round robin task. Furthermore, we have implemented services, and can subscribe to a service to put the task to sleep and to wait for a publish. 
 
 ####5.3.1 Communicating with the Base Station
+Each Roomba is equipped with an Arduino board connected to the Roomba via a serial connection using the Open Interface protocol. Attached to the Arduino is the nRF24L01 radio in the same manner as Project 1 Phase 2. For more detail into our implementation of this radio, please refer to our past document here: https://github.com/paulhunter/csc460/wiki/Phase-2-Report
+
+The radio on the Roomba receives a radio packet from the base station containing game information such as the joystick analog inputs, and the button input. The following is the struct that documents the payload of the radio packet being sent from the base station to the roomba.
+
+    typedef struct _game_t {
+        uint8_t sender_address[5];
+
+        uint8_t velocity_x;
+        uint8_t velocity_y;
+
+        uint8_t servo_velocity_x;
+        uint8_t servo_velocity_y;
+
+        uint8_t button;
+    } pf_game_t;
+
+All four Roomba's have a unique game id, numbered 0 to 3. Through this, the base station has documented the address of each based on it's id. The base station will poll all the players' joystick and button inputs, and send a packet to each Roomba every 15 ticks. Our Roomba handles receiving packets through a variety of tasks,
+
 - using the nRF24L01 radio as we did previously
 - Each roomba is given a unique id, but all receive on the same channel. 
 - Handling packets, comm
