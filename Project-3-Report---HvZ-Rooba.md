@@ -163,23 +163,36 @@ The radio on the Roomba receives a radio packet from the base station containing
         uint8_t button;
     } pf_game_t;
 
-All four Roomba's have a unique game id, numbered 0 to 3. Through this, the base station has documented the address of each based on it's id. The base station will poll all the players' joystick and button inputs, and send a packet to each Roomba every 15 ticks. Our Roomba handles receiving packets through a variety of tasks,
+All four Roomba's have a unique game id, numbered 0 to 3. Through this, the base station has documented the address of each based on it's id. The base station will poll all the players' joystick and button inputs, and send a packet to each Roomba every 15 ticks. Our Roomba handles receiving packets through a variety of tasks. Initially, the Roomba launches 2 tasks that initialize settings and communicate with the base station: `setup_roomba` and `update_radio_state`. `setup_roomba` is a system level task that initializes the Roomba, turns on all the appropriate pins for input and output, and initializes the radio. `update_radio_state` is a round robin task that loops infinitely. It subscribes to a service `radio_receive_service` that is published every time a packet is received by the radio. This task will then apply the appropriate movement options based on the packet, update the Roomba state, and resubscribe to the `radio_receive_service`. Therefore, for each packet that the Roomba receives from the radio, it will:
+1. Publish to the `radio_receive_service` to notify the task that a packet has been received
+2. Read the analog joystick values from the packet sent over
+3. Apply the appropriate velocity and rotation values to the Roomba based on the joystick values
+4. Apply the appropriate servo motor angle changes 
+5. Resubscribe to the `radio_receive_service`
 
-- using the nRF24L01 radio as we did previously
-- Each roomba is given a unique id, but all receive on the same channel. 
-- Handling packets, comm
+#INSERT FLOWCHART DIAGRAM FOR RECEIVING PACKET
 
 ####5.3.1 IR Emitter
-- Past project work
-- How it integrates with the RTOS
+To tag other players in our HvZ game, Roombas must use an IR emitter to hit another Roomba's IR Receiver. The main libraries used for the IR emitter and receiver were provided by Daniel, and can be found in the files `ir.cpp` and `ir.h`. The core library logic for such components was completed in Project 1 Phase 1, of which further reading can be found here: https://github.com/paulhunter/csc460/wiki/Phase-1-Report
+
+The IR emitter uses the function `IR_transmit` found in `ir.cpp`. This function takes in an 8-bit integer, and sends that integer over using infrared. This function is called when the Roomba receives a packet that the button has been pressed, or as a failsafe, whenever the Roomba receives 5 consecutive radio packets. The IR emitter is found in the `update_radio_state` round robin task, as described in the previous section.
+
 ####5.3.2 IR Receiver
-- Past project work
-- how it integrates with the RTOS
+The IR receiver is meant to receive a transmitted player id from another Roomba to verify if it has been tagged. Currently in our project work, we have not needed to implement an IR receiver ourselves, but receiver code has been provided by the Daniel in `ir.cpp` and `ir.h`. Our system has gone a little bit further to read the transmitted IR value and discern whether the Roomba has been tagged by an appropriate opponent. This was implemented by Scott Low and Simon Diemert in our group, and more information can be found in their report specified at the start of this report.
+
+The receiver works as an interrupt, and does not currently reside in any specific task. Whenever the receiver receives a value, an interrupt occurs which then calls the function `ir_rxhandler` found in `roomba_main.cpp`.
+
 ####5.3.3 Servomotor
+The servomotor connected to the Roomba is combined with an IR transmitter on top of it, to give more flexibility to the user in aiming and targeting other players. The Servo motor is controlled using the right analog joystick, and has 180 degrees of motion overall. In the past we have created a system that reads joystick input, and rotates the Servo motor to a relative position based on this input. In this project, we simply took the same logic, but instead of reading the joystick value directly, we send the joystick value over the radio. Further information about our past project using a servomotor can be found here: https://github.com/paulhunter/csc460/wiki/Phase-1-Report
+
+
+
 - past work
 - What we did this time
 - See the sections above regarding power. 
 - how it integrates with the RTOS
+
+####5.3.4 Collision Detection and Music
 
 #JUSTIN, mention any problems you can into in here as well. 
 
