@@ -147,7 +147,7 @@ With each of the new aspects of the Roomba control prototyped, we integrated thi
 To summarize our past report on the RTOS, we can create three possible tasks with our RTOS: system, periodic, and round robin. System tasks have the highest priority, and cannot be preempted by any other task. Periodic tasks run every n ticks, and must have completed by a provided worst case execution time or else the RTOS will throw an error. Finally, round robin tasks have the lowest priority, and run for a quantum of ticks before switching to the next round robin task. Furthermore, we have implemented services, and can subscribe to a service to put the task to sleep and to wait for a publish. 
 
 ####5.3.1 Communicating with the Base Station
-Each Roomba is equipped with an Arduino board connected to the Roomba via a serial connection using the Open Interface protocol. Attached to the Arduino is the nRF24L01 radio in the same manner as Project 1 Phase 2. For more detail into our implementation of this radio, please refer to our past document [here](https://github.com/paulhunter/csc460/wiki/Phase-2-Report)
+Each Roomba is equipped with an Arduino board connected to the Roomba via a serial connection using the Open Interface protocol. Attached to the Arduino is the nRF24L01 radio in the same manner as Project 1 Phase 2. For more detail into our implementation of this radio, please refer to our past document [here](https://github.com/paulhunter/csc460/wiki/Phase-2-Report).
 
 The radio on the Roomba receives a radio packet from the base station containing game information such as the joystick analog inputs, and the button input. The following is the struct that documents the payload of the radio packet being sent from the base station to the roomba.
 
@@ -173,7 +173,7 @@ All four Roomba's have a unique game id, numbered 0 to 3. Through this, the base
 #INSERT FLOWCHART DIAGRAM FOR RECEIVING PACKET
 
 ####5.3.1 IR Emitter
-To tag other players in our HvZ game, Roombas must use an IR emitter to hit another Roomba's IR Receiver. The main libraries used for the IR emitter and receiver were provided by Daniel, and can be found in the files `ir.cpp` and `ir.h`. The core library logic for such components was completed in Project 1 Phase 1, of which further reading can be found [here]( https://github.com/paulhunter/csc460/wiki/Phase-1-Report)
+To tag other players in our HvZ game, Roombas must use an IR emitter to hit another Roomba's IR Receiver. The main libraries used for the IR emitter and receiver were provided by Daniel, and can be found in the files `ir.cpp` and `ir.h`. The core library logic for such components was completed in Project 1 Phase 1, of which further reading can be found [here]( https://github.com/paulhunter/csc460/wiki/Phase-1-Report).
 
 The IR emitter uses the function `IR_transmit` found in `ir.cpp`. This function takes in an 8-bit integer, and sends that integer over using infrared. This function is called when the Roomba receives a packet that the button has been pressed, or as a failsafe, whenever the Roomba receives 5 consecutive radio packets. The IR emitter is found in the `update_radio_state` round robin task, as described in the previous section.
 
@@ -183,9 +183,23 @@ The IR receiver is meant to receive a transmitted player id from another Roomba 
 The receiver works as an interrupt, and does not currently reside in any specific task. Whenever the receiver receives a value, an interrupt occurs which then calls the function `ir_rxhandler` found in `roomba_main.cpp`.
 
 ####5.3.3 Servomotor
-The servomotor connected to the Roomba is combined with an IR transmitter on top of it, to give more flexibility to the user in aiming and targeting other players. The Servo motor is controlled using the right analog joystick, and has 180 degrees of motion overall. In the past we have created a system that reads joystick input, and rotates the Servo motor to a relative position based on this input. In this project, we simply took the same logic, but instead of reading the joystick value directly, we send the joystick value over the radio. Further information about our past project using a servomotor can be found [here](https://github.com/paulhunter/csc460/wiki/Phase-1-Report)
+The servomotor connected to the Roomba is combined with an IR transmitter on top of it, to give more flexibility to the user in aiming and targeting other players. The Servo motor is controlled using the right analog joystick, and has 180 degrees of motion overall. In the past we have created a system that reads joystick input, and rotates the Servo motor to a relative position based on this input. In this project, we simply took the same logic, but instead of reading the joystick value directly, we send the joystick value over the radio. Further information about our past project using a servomotor can be found [here](https://github.com/paulhunter/csc460/wiki/Phase-1-Report).
 
+As stated before, the round robin task `update_radio_state` will receive a packet from the base station. From there, this task will read the servo motor analog input, and map this value from 0 - 255 to -20 - 20. It will then add this new mapped value to the servo's current angle, which is a number between 0 - 180. It will then launch a system task to rotate the servomotor.
 
+    void Servo_Rotate()
+    {
+        uint16_t target = servoPos;
+        target = (target * 10) + 500;
+
+        SERVO_HIGH();
+        delay_us(target);    
+    
+        SERVO_LOW();
+        spinning = 0;
+    }
+
+This system level task can last from 0 - 2300 microseconds to create the proper signal for the servomotor. This system level task cannot be spawned if there is already a spawned task rotating the servomotor. Initially the servomotor was going to be connected to one of the timers built into the ATMega2560, but since the task never lasted more than 2300 microseconds we decided to use the built in delay functions found in `<util/delay.h>`. One major problem found during testing was that the circuit connecting the Arduino board to the Roomba power supply did not generate enough power for the additional servomotor. This is further explained in the section 5.2.1 Powering the Arduino from the Roomba.
 
 - past work
 - What we did this time
