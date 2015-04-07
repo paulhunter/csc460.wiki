@@ -232,7 +232,7 @@ We also managed to load personal music onto the Roomba and play it when a collis
 Since playing music did only required sending the specific song number through the serial port, there was no need to launch this in a separate task, and was instead run in the periodic task whenever one of the front bumpers detected a collision.
 
 We ran into various problems when attempting to implement this functionality with our RTOS. Initially, our RTOS kept throwing our error that stated that the periodic task ran for too long. This was because our function to query the external sensors seemed to take longer than expected. We solved this, as stated above, by adding a timeout to the sensor function call that ensured we never ran the periodic task for too long. Another problem related to this is that the external sensors did not initially ever return values through the `uart` library. Thanks to Mark and Curtis' help, we discovered that the issue was that the function `Roomba_UART_Init` found in `uart.cpp` only enabled us to transmit data to the Roomba through the serial port, and did not enable receiving. To fix this, we simply added the following register flags:
-    UCSR1B = (1<<RXEN1)|(1<<TXEN1)|(1<<RXCIE1); 
+`UCSR1B = (1<<RXEN1)|(1<<TXEN1)|(1<<RXCIE1);` 
 Furthermore, we also faced many problems trying to add the servomotor to the Roomba. Whenever the Arduino board was not connected to a computer and instead connected to the Roomba itself, supplying a pulse to the servomotor would restart the system. We became aware that there was simply not enough power being supplied by the Roomba, and added an external USB power supply to our board to ensure it always had enough power.  
 
 ##6.0 System Intercommunications
