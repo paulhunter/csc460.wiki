@@ -19,7 +19,11 @@ When a human is tagged by a zombie, they lose their 'shield', a protective devic
 
 Individual Roombas are controlled through autonomous functions such as wall detection, which were written or integrated by each of the teams. In addition, a common base station element allows each team to use a two joystick controller with a single push button. A video below shows a demo of the system. 
 
-<EMBED YOUTUBE VIDEO>
+[![Group Roomba Demonstration](http://img.youtube.com/vi/rHvumUfkcDA/0.jpg)](http://www.youtube.com/watch?v=rHvumUfkcDA)
+
+A more detailed video discussing the various state and LED behaviour can be found in the below video:
+
+[![Individual Roomba Demonstration](http://img.youtube.com/vi/4Hd1My_BxAc/0.jpg)](http://www.youtube.com/watch?v=4Hd1My_BxAc)
 
 ##3.0 System Overview
 The system itself contains five independent Arduino systems, four Roombas, and four custom controllers. All communication between Arduinos are wireless. Currently the Basestation coordinates all aspects of game play, the individual agents within the game can be thought of as slaves. A high level block diagram of the system is given below in Figure 1.
@@ -208,7 +212,9 @@ To add a variety of autonomy to the system, collision detection was implemented.
 
 # (Justin) Byte diagram of sensor data
 
-A periodic task was setup to query for sensor data every 60 ticks, with a worst case execution time of 50 ticks. The task checks if either the bump left or bump right bit was flipped to 1, and if so plays specific music and switches it's internal mode from USER mode to RAGE mode. In our semi autonomous system, USER mode allows the user to control the Roomba via the joystick on the base station. In RAGE mode, the Roomba takes control and charges at any unsuspecting Roomba's in its path. Therefore, if the Roomba ever detects a collision in front of itself, it will go into RAGE mode for 7 radio packets and charge forward. 
+A periodic task was setup to query for sensor data every 60 ticks, with a worst case execution time of 50 ticks. The task checks if either the bump left or bump right bit was flipped to 1, and if so plays specific music and switches it's internal mode from USER mode to RAGE mode. In our semi autonomous system, USER mode allows the user to control the Roomba via the joystick on the base station. In RAGE mode, the Roomba takes control and charges at any unsuspecting Roomba's in its path. Therefore, if the Roomba ever detects a collision in front of itself, it will go into RAGE mode for 7 radio packets and charge forward. A video discussing this sort of behaviour is found below.
+
+[![Individual Roomba Demonstration](http://img.youtube.com/vi/4Hd1My_BxAc/0.jpg)](http://www.youtube.com/watch?v=4Hd1My_BxAc)
 
 Since periodic tasks would cause an error in our RTOS if they did not complete on time, we had to add a timeout when querying for sensor data. We found it could take between 15ms to 40ms to complete sensor querying, although there were instances where the Roomba never responded back. To ensure we never error during runtime, we added a timeout of 40ms when querying for sensor data, which would simply return 0 if the timeout occured.
 
@@ -236,18 +242,19 @@ We ran into various problems when attempting to implement this functionality wit
 Furthermore, we also faced many problems trying to add the servomotor to the Roomba. Whenever the Arduino board was not connected to a computer and instead connected to the Roomba itself, supplying a pulse to the servomotor would restart the system. We became aware that there was simply not enough power being supplied by the Roomba, and added an external USB power supply to our board to ensure it always had enough power.  
 
 ##6.0 System Intercommunications
-#Justin, take a stab at this, we can add whatever is missing tomorrow at the demo. 
+Our complete system is comprised of 4 Roombas with an Arduino board connected to it through a serial port using the Open Interface protocol. Each of these Arduino boards contain a radio and a specific player id numbered 0 - 3. The base station contains 4 analog controllers, each comprised of 2 joysticks with 2 potentiometers each, and one button. Each controller corresponds to a specific Roomba based on the player id. The base station was programmed to send a radio packet to each Roomba containing the current game state and the current controller inputs every 15 ticks. Thus, the base station and the Roombas work in a master-slave architecture, where each Roomba follows the commands and state received from the base station. 
+
+Using such a configuration, we needed to overcome a communication barrier to allow the base station to broadcast a radio packet to each Roomba containing game state information and the Roomba's player controls. To alleviate this, we stored 4 radio addresses where each index corresponded to a Roomba's player id. Then, the base station could simply poll each player's analog controllers and send a radio packet with the appropriate information to the player's radio address. Using this method, we were able to avoid creating a more extensive network architecture on top of `radio.cpp` and `radio.h`. 
+
+
+#I really don't know what else we can add here. This was the brunt of our communication paradigms
 
 - We had to overcome how to broadcast to the whole group without needing to create more networking architecture over the radio. 
 - Fortunately, the radio provides UDP +TCP-Features
 - How does all the game logic get passed around etc. 
 
-###6.1 
-
-###6.2 
-
 ##7.0 Conclusions and Recommendations. 
-- Anything?
+Overall, our group managed to successfully build a tag themed game featuring four Roomba's controlled by human player's using a central base station. We managed to overcome the difficulties of polling up to 16 different analog inputs, sending specific controls and game state information to specific players over the radio, and controlling the Roomba through the serial port using the Open Interface protocol. We managed to run the base station code and the Roomba controller code using our RTOS built in Project 2 without many issues overall. In the future, we would recommend more thoroughly testing the RTOS before starting this project. Although we had many test cases in Project 2, inevitably we found various scheduling errors that forced us to change the way we spawned tasks during this project. Furthermore, we found using the nRF24L01 2.4GHz radio added more complexity and problems overall due to hardware issues. Many times it was difficult to determine whether the radio or the code was malfunctioning, and since our project used 5 of these radios it was inevitable that we always had at least one that did not work as expected. We would recommend either using a wireless transmitter and receiver using the 2.4 GHz UHF and 5 GHz SHF ISM radio bands (Wi-Fi), or some other form of wireless communication such as Bluetooth. This would alleviate the hardware issues we found associated with the radios being used. 
 
 
 #REMOVE WHATS BELOW AFTER FINAL DRAFT
