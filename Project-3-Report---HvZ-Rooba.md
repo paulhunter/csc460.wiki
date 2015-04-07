@@ -79,7 +79,7 @@ Below in Figure 9 a pinout for the Arduino development board to each of the peri
 #JUSTIN, create and push figure_9.png 
 
 ###5.2 Interfacing with the Roomba
-To interface with the Roomba, we used the onboard serial port intended for developers/hackers through the use of their documented Open Interface serial protocol. Using the file `roomba.c' and 'roomba.h' that contains the definitions of commands available on Neil's site (nrqm.ca), we created command packets and sent them over the wire to the Roomba. In addition to communication, the developer serial port on the Roomba provides a power connection to the battery of the Roomba, allowing us to power the Arduino with the introduction of a small power regulating circuit. The subsections which follow detail the hardware connections and software needed to make these possible two interactions possible, for a complete guide to the interface check out the IRobot OpenInterface specification for the Create-2 <a href="http://www.irobot.com/~/media/MainSite/PDFs/About/STEM/Create/create_2_Open_Interface_Spec.pdf">here</a>. 
+To interface with the Roomba, we used the onboard serial port intended for developers/hackers through the use of their documented Open Interface serial protocol. Using the file `roomba.cpp' and 'roomba.h' that contains the definitions of commands available on Neil's site (nrqm.ca), we created command packets and sent them over the wire to the Roomba. In addition to communication, the developer serial port on the Roomba provides a power connection to the battery of the Roomba, allowing us to power the Arduino with the introduction of a small power regulating circuit. The subsections which follow detail the hardware connections and software needed to make these possible two interactions possible, for a complete guide to the interface check out the IRobot OpenInterface specification for the Create-2 <a href="http://www.irobot.com/~/media/MainSite/PDFs/About/STEM/Create/create_2_Open_Interface_Spec.pdf">here</a>. 
 
 ####5.2.1 Powering the Arduino from the Roomba
 The Roomba port provides five wires which collectively provide power and a UART channel for the Arduino. The power portion of connector provides an unregulated connection to the Roomba's battery, which will provide a voltage between 15-17V. To power the Arduino, we need to regulate the voltage to 5V; to do this we use a simple 7805 power regulator circuit, examples of which are available all over the web, but also available in the <a href="https://www.sparkfun.com/datasheets/Components/LM7805.pdf">datasheet</a>. See 'Fixed-Output Regulator' on page 7. With the regulator bread boarded, we connected the output to our Arduino development board's power pins. 
@@ -93,7 +93,40 @@ The Roomba can be initially communicates at a 115,200 baud rate, so when we set 
 
 Once the UART channel is configured, a `START` command and subsequent `SAFE` command needs to be issued to place the Roomba in its ready state. When all communication is complete the Arduino should send a final command, `STOP`; all command definitions are present in `roomba_spi.h`. Below is the final initialization code for the Roomba.
 
-#INSERT Roomba_Init() Code snippet. 
+
+    void Roomba_Init()
+    {
+   	    ROOMBA_DD_DDR |= 1<<ROOMBA_DD_PIN;
+	    ROOMBA_DD_PORT &= ~(1<<ROOMBA_DD_PIN);
+
+	    // At 8 MHz, the AT90 generates a 57600 bps signal with a framing error rate of over 2%, which means that more than
+	    // 1 out of every 50 bits is wrong.  The fastest bitrate with a low error rate that the Roomba supports is
+	    // 38400 bps (0.2% error rate, or 1 bit out of every 500).
+
+	    // Try 57.6 kbps to start (this is the Roomba's default baud rate after the battery is installed).
+	    Roomba_UART_Init(UART_115200);
+
+	    // Try to start the SCI
+	    Roomba_Send_Byte(START);
+	    _delay_ms(20);
+
+	    // change the baud rate to 38400 bps.  Have to wait for 100 ms after changing the baud rate.
+	    Roomba_Send_Byte(BAUD);
+	    Roomba_Send_Byte(ROOMBA_19200BPS);
+	    _delay_ms(100);		// this delay will not work on old versions of WinAVR (new versions will see reduced but
+						// still acceptable resolution; see _delay_ms definition)
+
+        // change the AT90's UART clock
+	    Roomba_UART_Init(UART_19200);
+
+	    // start the SCI again in case the first start didn't go through.
+	    Roomba_Send_Byte(START);
+	    _delay_ms(20);
+
+	    // finally put the Roomba into safe mode.
+	    Roomba_Send_Byte(SAFE);
+	    _delay_ms(20);
+    } 
 
 ####5.2.3 Sending Commands to the Roomba
 With communication to the Roomba initialized one can issue commands to the Roomba for movement, the querying of its sensors, or playing music. Commands are issued to the Roomba first be sending an `OPCODE`, which specifies the command being issued, followed by a sequence of bytes which contains the arguments of the command. Again, one should refer to the OpenInterface specification for details beyond what we cover below. 
@@ -159,4 +192,3 @@ snippets of code just need to be indented (4space) into the the page, also needs
 
     void function():
         test1.value = true;
-
