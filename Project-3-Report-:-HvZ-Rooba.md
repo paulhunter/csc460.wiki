@@ -1,5 +1,6 @@
-Justin Guze
-Paul Hunter
+Authors
+  Justin Guze
+  Paul Hunter
 
 ##1.0 Introduction
 For the final project of the CSC 460 course, we teamed up with three other groups to create a game of tag using IRobot's Create2 robot, a developer/hacker targeted version of the Roomba floor cleaning robot. Each of the groups can now control a Roomba using a controller and some autonomous functions they wrote; their inputs are sent from a central Command Basestation to each independent Roomba. 
