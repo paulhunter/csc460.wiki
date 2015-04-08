@@ -75,13 +75,6 @@ The Roomba Controller integrates both sets of peripherals from the past two proj
 <img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_8.png">
 <br><i>Figure 8 - High Level diagram of Roomba Controller System</i>
 
-Below in Figure 9 a pinout for the Arduino development board to each of the peripherals is given. Details for the pins of each component can be found in our past reports in which they were introduced for the first time. 
-
-<img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_9.png">
-<br><i>Figure 9 - Pinout of Arduino for Roomba Controller System</i>
-
-#JUSTIN, create and push figure_9.png 
-
 ###5.2 Interfacing with the Roomba
 To interface with the Roomba, we used the onboard serial port intended for developers/hackers through the use of their documented Open Interface serial protocol. Using the file `roomba.cpp' and 'roomba.h' that contains the definitions of commands available on Neil's site (nrqm.ca), we created command packets and sent them over the wire to the Roomba. In addition to communication, the developer serial port on the Roomba provides a power connection to the battery of the Roomba, allowing us to power the Arduino with the introduction of a small power regulating circuit. The subsections which follow detail the hardware connections and software needed to make these possible two interactions possible, for a complete guide to the interface check out the IRobot OpenInterface specification for the Create-2 <a href="http://www.irobot.com/~/media/MainSite/PDFs/About/STEM/Create/create_2_Open_Interface_Spec.pdf">here</a>. 
 
@@ -214,7 +207,7 @@ To add a variety of autonomy to the system, collision detection was implemented.
 
 A periodic task was setup to query for sensor data every 60 ticks, with a worst case execution time of 50 ticks. The task checks if either the bump left or bump right bit was flipped to 1, and if so plays specific music and switches it's internal mode from USER mode to RAGE mode. In our semi autonomous system, USER mode allows the user to control the Roomba via the joystick on the base station. In RAGE mode, the Roomba takes control and charges at any unsuspecting Roomba's in its path. Therefore, if the Roomba ever detects a collision in front of itself, it will go into RAGE mode for 7 radio packets and charge forward. A video discussing this sort of behaviour is found below.
 
-[![Individual Roomba Demonstration](http://img.youtube.com/vi/4Hd1My_BxAc/0.jpg)](http://www.youtube.com/watch?v=4Hd1My_BxAc)
+[![Individual Roomba Demonstration](http://img.youtube.com/vi/CSgtyRLoZXQ/0.jpg)](http://www.youtube.com/watch?v=CSgtyRLoZXQ)
 
 Since periodic tasks would cause an error in our RTOS if they did not complete on time, we had to add a timeout when querying for sensor data. We found it could take between 15ms to 40ms to complete sensor querying, although there were instances where the Roomba never responded back. To ensure we never error during runtime, we added a timeout of 40ms when querying for sensor data, which would simply return 0 if the timeout occured.
 
