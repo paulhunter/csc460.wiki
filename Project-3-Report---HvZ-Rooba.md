@@ -2,9 +2,9 @@ Justin Guze
 Paul Hunter
 
 ##1.0 Introduction
-For the final project of the CSC 460 course, we teamed up with three other groups to create a game of tag using IRobot's Create2 robot, a developer/hacker targeted version of the Roomba cleaning robot. Each of the groups can now control a Roomba using a controller and some autonomous functions they wrote; their inputs are sent from a central Command Basestation which communicates with each independent Roomba. 
+For the final project of the CSC 460 course, we teamed up with three other groups to create a game of tag using IRobot's Create2 robot, a developer/hacker targeted version of the Roomba floor cleaning robot. Each of the groups can now control a Roomba using a controller and some autonomous functions they wrote; their inputs are sent from a central Command Basestation to each independent Roomba. 
 
-This page will cover the details of the game, an overview of the system as a whole, and implementation details of the basestation and our Roomba control system. Schematics of new integrations will be presented, however some aspects of the project leverage past work available on this repository. Details of these aspects will not be given, but appropriate links will be provided. 
+This page will cover the details of the game, an overview of the system as a whole, and implementation details of the Basestation and our Roomba control system. Schematics of new integrations will be presented, however some aspects of the project leverage past work available on this repository. Details of these aspects will not be given, but appropriate links will be provided. 
 
 As mentioned we collaborated to complete this project. Additional information about the work of these groups can be found at the following repositories:
 - Simon and Scott - https://github.com/sdiemert/csc460
@@ -29,7 +29,7 @@ A more detailed video discussing the various state and LED behaviour can be foun
 [![Individual Roomba Demonstration](http://img.youtube.com/vi/4Hd1My_BxAc/0.jpg)](http://www.youtube.com/watch?v=4Hd1My_BxAc)
 
 ##3.0 System Overview
-The system itself contains five independent Arduino systems, four Roombas, and four custom controllers. All communication between Arduinos are wireless. Currently the Basestation coordinates all aspects of game play as the master, and the individual agents within the game can be thought of as slaves. A high level block diagram of the system is given below in Figure 1.
+The system itself contains five independent Arduino systems, four interfaced with Roombas another as the Basestation; four Roombas, four custom controllers and a breadboarded hub to interface with them were also involved. All communication between Arduinos are wireless. Currently the Basestation coordinates all aspects of game play as the master, and the individual agents within the game can be thought of as slaves. A high level block diagram of the system is given below in Figure 1.
 
 <img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_1.png">
 <br><i>Figure 1 - High Level Block Diagram of HvZ Roomba System</i>
@@ -43,23 +43,23 @@ To allow all three teams to communicate with their Roomba we created a single ba
 The sections which follow will outline the implementation details of base station and how it communications user input to the Roombas at a high level. Details of the communication protocols used can be found in Section 6.0.
 
 ##4.1 Overview 
-With four teams playing the game at the same time, a total of 8 two-axis joysticks and 4 push buttons had to be interfaced with. In addition, a nRF24L01 Radio was needed to communicate with the Roombas, and a handful of LEDs were included for debugging and game state indication. Below a high level block diagram is given in Figure 3. 
+With four teams playing the game at the same time, a total of 8 two-axis joysticks and 4 push buttons were to be interfaced with. In addition, a nRF24L01 Radio was needed to communicate with the agents controlling the Roombas, and a handful of LEDs were included for debugging and game state indication. Below a high level block diagram is given in Figure 3. 
 
 <img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_3.png">
 <br><i>Figure 3 - High Level Block Basestation System</i>
 
 ##4.2 Controllers + Controller Hub
-Each controller features a left and right two-axis joystick, as well as a center push button for user input. To show that power has been correctly connected to the controller, a LED indicator is also present. Below a breakdown of the controllers' components and wiring is given; note that the pull-up resistor is not present for the push button. 
+Each controller features a left and right two-axis joystick, as well as a center push button for user input. We didn't use the push buttons on the joysticks themselves as we have in the past as many of them were broken. A last addition, a LED indicator for power was added. We used some old cat5 cable to connect them. Below a breakdown of the controllers' components and wiring is given; note that the pull-up resistor is not in the controller. 
 
 <img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_4.png">
 <br><i>Figure 4 - Controller Schematic</i>
 
-To avoid a mess of wires connecting all four controllers to the base station, a hub was bread boarded to standardize the connections of controllers. The result was an eight pin connector which utilized seven pins to carry power to the controller, pins 0 and 1, and carry signals back to the hub, pins 3 through 7. pin 2 was not used. Below a wiring diagram is given for the Controller Hub; note the presence of pull-up resistors for each of the push button ports. 
+To avoid a mess of wires connecting all four controllers to the base station, a hub was bread boarded to standardize the connections of controllers. An eight pin connected was created for each from some scavanged matrix/prototype board and headers. Seven pins were used to carry power to the controller, pins 0 and 1, and carry signals back to the hub, pins 3 through 7. pin 2 was not used; this configuration is seen in the figures above and below. Below a wiring diagram is given for the Controller Hub; note the presence of pull-up resistors for each of the push button ports. 
 
 <img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_5.png">
 <br><i>Figure 5 - Controller Hub Schematic</i>
 
-A photo showing the Controller Hub, implemented on a breadboard, is shown below, followed by a photo of the complete base station. As seen, we used segments of Ethernet cable and small sectors of matrix board to create the connectors at either end. 
+A photo showing the Controller Hub, implemented on a breadboard, is shown below, followed by a photo of the complete basestation. 
 
 <img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_6.jpg">
 <br><i>Figure 6 - Photo of Controller Hub on Breadboard</i>
@@ -68,7 +68,7 @@ A photo showing the Controller Hub, implemented on a breadboard, is shown below,
 <br><i>Figure 7 - Photo of Complete Basestation</i>
 
 ##5.0 Roomba Controller
-The Roomba Controller is the Arduino system mounted to each of the Roomba robots participating in the game. As mentioned previously, each of these systems are unique between the groups in terms of functionality, but share common functionality and code for many base functions such as serial communication or drivers for the IR emitter and receiver. 
+The Roomba Controller is the Arduino system mounted to each of the Roomba robots participating in the game. As mentioned previously, each of these systems are unique between the groups in terms of functionality, but share common code for many base functions such as serial communication or drivers for the IR emitter and receiver. You may find improvements/factors in their repositories. 
 
 The subsections which follow will provide an overview of the system and its peripherals, before diving into the novel implementation details needed to complete the system.
 
@@ -79,17 +79,19 @@ The Roomba Controller integrates both sets of peripherals from the past two proj
 <br><i>Figure 8 - High Level diagram of Roomba Controller System</i>
 
 ###5.2 Interfacing with the Roomba
-To interface with the Roomba, we used the onboard serial port intended for developers/hackers through the use of their documented Open Interface serial protocol. Using the file `roomba.cpp' and 'roomba.h' that contains the definitions of commands available on Neil's site (nrqm.ca), we created command packets and sent them over the wire to the Roomba. In addition to communication, the developer serial port on the Roomba provides a power connection to the battery of the Roomba, allowing us to power the Arduino with the introduction of a small power regulating circuit. The subsections which follow detail the hardware connections and software needed to make these possible two interactions possible, for a complete guide to the interface check out the IRobot OpenInterface specification for the Create-2 <a href="http://www.irobot.com/~/media/MainSite/PDFs/About/STEM/Create/create_2_Open_Interface_Spec.pdf">here</a>. 
+To interface with the Roomba, we used the onboard serial port intended for developers/hackers; through the use of their documented Open Interface serial protocol we issued commands to control the bot. This functionality is in the files `roomba.cpp' and 'roomba.h' available on Neil's site (nrqm.ca) these files  contain all the constants needed to simplify and abstract communication.
+
+In addition to communication, the developer serial port on the Roomba provides a power connection to the battery of the Roomba, allowing us to power the Arduino with the introduction of a small power regulating circuit. The subsections which follow detail the hardware connections and software needed to make these possible two interactions possible, for a complete guide to the interface check out the IRobot OpenInterface specification for the Create-2 <a href="http://www.irobot.com/~/media/MainSite/PDFs/About/STEM/Create/create_2_Open_Interface_Spec.pdf">here</a>. 
 
 ####5.2.1 Powering the Arduino from the Roomba
 The Roomba port provides five wires which collectively provide power and a UART channel for the Arduino. The power portion of connector provides an unregulated connection to the Roomba's battery, which will provide a voltage between 15-17V. To power the Arduino, we need to regulate the voltage to 5V; to do this we use a simple 7805 power regulator circuit, examples of which are available all over the web, but also available in the <a href="https://www.sparkfun.com/datasheets/Components/LM7805.pdf">datasheet</a>. See 'Fixed-Output Regulator' on page 7. With the regulator bread boarded, we connected the output to our Arduino development board's power pins. 
 
-The use of this simple power regulating circuit was sufficient for all operations of the system until we added a Servomotor. After a little research we found that the power connection fused with a 200mA resettable fused. If you plan to attach any servomotors to the Arduino a new power source will be needed. Our simple solution was to use a 'Portable Phone Charger', essentially a battery pack with a regulated 5V USB port like this <a href="http://www.goalzero.com/p/307/flip-10-recharger">one</a>. With this connected and providing up to a full Amp, one can power a additional components like Servomotors. 
+The use of this simple power regulating circuit was sufficient for all operations of the system until we added a Servomotor. After a little research we found that the power connection had suggested use of 200mA and a 500mA resettable fuse. If you plan to attach any servomotors to the Arduino a new power source will be needed. Our simple solution was to use a 'Portable Phone Charger', essentially a battery pack with a regulated 5V USB port like this <a href="http://www.goalzero.com/p/307/flip-10-recharger">one</a>. With this connected and providing up to a full Amp, one can power a additional components like Servomotors. 
 
 ####5.2.2 Connecting the UART Channel and Initializing the Roomba
 With power provided to the Arduino, we then hooked the UART Channel to the Arduino through TX1/RX1 on the development board. Detailed again in the Create2 OpenInterface specification mentioned and linked to earlier in this section are the specifics of the UART interface, but we present the few details we need to get started. The details mentioned below reference the contents of `uart.h`, `uart.cpp`, and other files with file names containing 'roomba'.
 
-The Roomba can be initially communicates at a 115,200 baud rate, so when we set up the connection with the Roomba in the `Roomba_Init()` function within `roomba.cpp`, we initialize our UART channel at that rate. In the examples provided by Neil, he drops the baud rate to 19200 immediately after connecting, this was done to mitigate the error rate in communication due to the clock accuracy of the micro-controller he used. The ATmega2560 can support 115200 without issue, so we continued to use this baud rate to make for fast communications with the Roomba. Be sure to check the limitations of your own micro-controller before assuming communication with the Roomba is being carried out with integrity.  
+The Roomba can be initially communicates at a 115,200 baud rate, so when we set up the connection with the Roomba in the `Roomba_Init()` function within `roomba.cpp`, we initialize our UART channel at that rate. In the examples provided by Neil, he drops the baud rate to 19200 immediately after connecting, this was done to mitigate the error rate in communication due to the clock accuracy of the micro-controller he used. The ATmega2560 development board can't support 115200 because it is host to a 16MHz crystal, which introduces a 3.7% error in the channel. As a result, we immediately want to drop to 76800 to ensure an acceptable error rate while maintaining some essence of speed in the link. Be sure to check the limitations of your own micro-controller before assuming communication with the Roomba is being carried out with integrity; Wormfood provides some quick reference tables <a href="http://wormfood.net/avrbaudcalc.php">here</a>.
 
 Once the UART channel is configured, a `START` command and subsequent `SAFE` command needs to be issued to place the Roomba in its ready state. When all communication is complete the Arduino should send a final command, `STOP`; all command definitions are present in `roomba_spi.h`. Below is the final initialization code for the Roomba.
 
@@ -97,26 +99,18 @@ Once the UART channel is configured, a `START` command and subsequent `SAFE` com
     {
    	    ROOMBA_DD_DDR |= 1<<ROOMBA_DD_PIN;
 	    ROOMBA_DD_PORT &= ~(1<<ROOMBA_DD_PIN);
-
-	    // At 8 MHz, the AT90 generates a 57600 bps signal with a framing error rate of over 2%, which means that more than
-	    // 1 out of every 50 bits is wrong.  The fastest bitrate with a low error rate that the Roomba supports is
-	    // 38400 bps (0.2% error rate, or 1 bit out of every 500).
-
-	    // Try 57.6 kbps to start (this is the Roomba's default baud rate after the battery is installed).
 	    Roomba_UART_Init(UART_115200);
 
 	    // Try to start the SCI
 	    Roomba_Send_Byte(START);
 	    _delay_ms(20);
 
-	    // change the baud rate to 38400 bps.  Have to wait for 100 ms after changing the baud rate.
+	   //Have to wait for 100 ms after changing the baud rate.
 	    Roomba_Send_Byte(BAUD);
-	    Roomba_Send_Byte(ROOMBA_19200BPS);
+	    Roomba_Send_Byte(ROOMBA_78600BPS);
 	    _delay_ms(100);		// this delay will not work on old versions of WinAVR (new versions will see reduced but
 						// still acceptable resolution; see _delay_ms definition)
-
-        // change the AT90's UART clock
-	    Roomba_UART_Init(UART_19200);
+	    Roomba_UART_Init(UART_78600);
 
 	    // start the SCI again in case the first start didn't go through.
 	    Roomba_Send_Byte(START);
