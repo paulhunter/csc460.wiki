@@ -161,11 +161,11 @@ The radio on the Roomba receives a radio packet from the base station containing
     } pf_game_t;
 
 All four Roomba's have a unique game id, numbered 0 to 3. Through this, the base station has documented the address of each based on it's id. The base station will poll all the players' joystick and button inputs, and send a packet to each Roomba every 15 ticks. Our Roomba handles receiving packets through a variety of tasks. Initially, the Roomba launches 2 tasks that initialize settings and communicate with the base station: `setup_roomba` and `update_radio_state`. `setup_roomba` is a system level task that initializes the Roomba, turns on all the appropriate pins for input and output, and initializes the radio. `update_radio_state` is a round robin task that loops infinitely. It subscribes to a service `radio_receive_service` that is published every time a packet is received by the radio. This task will then apply the appropriate movement options based on the packet, update the Roomba state, and resubscribe to the `radio_receive_service`. Therefore, for each packet that the Roomba receives from the radio, it will:
-1. Publish to the `radio_receive_service` to notify the task that a packet has been received
-2. Read the analog joystick values from the packet sent over
-3. Apply the appropriate velocity and rotation values to the Roomba based on the joystick values
-4. Apply the appropriate servo motor angle changes 
-5. Resubscribe to the `radio_receive_service`
+ 1. Publish to the `radio_receive_service` to notify the task that a packet has been received
+ 2. Read the analog joystick values from the packet sent over
+ 3. Apply the appropriate velocity and rotation values to the Roomba based on the joystick values
+ 4. Apply the appropriate servo motor angle changes 
+ 5. Resubscribe to the `radio_receive_service`
 
 <img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_9.png">
 <br><i>Figure 9 - Radio Flowchart Diagram</i>
