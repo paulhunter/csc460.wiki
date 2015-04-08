@@ -1,5 +1,5 @@
 ##1.0 Introduction
-For the final project of the CSC 460 course, we teamed up with three other groups to create a game of tag using IRobot's Create2 robot, a develop/hacker targeted version of the Roomba cleaning robot. Each of the groups can now control a Roomba using a controller and some autonomous functions they wrote; their inputs are sent from a Command Basestation which communicates with each independent Roomba. 
+For the final project of the CSC 460 course, we teamed up with three other groups to create a game of tag using IRobot's Create2 robot, a developer/hacker targeted version of the Roomba cleaning robot. Each of the groups can now control a Roomba using a controller and some autonomous functions they wrote; their inputs are sent from a central Command Basestation which communicates with each independent Roomba. 
 
 This page will cover the details of the game, an overview of the system as a whole, and implementation details of the basestation and our Roomba control system. Schematics of new integrations will be presented, however some aspects of the project leverage past work available on this repository. Details of these aspects will not be given, but appropriate links will be provided. 
 
@@ -11,11 +11,11 @@ As mentioned we collaborated to complete this project. Additional information ab
 You _may_ also find additional documentation on their Wiki pages, but it may also not exist online. 
 
 ##2.0 HvZ Game
-HvZ, also known as Humans vs. Zombies is a variant of the common game of tag. Two Teams exist, the Humans, and the Zombies; we only had four players, so three start as humans, and one a zombie. Zombies attempt to catch the humans, doing so will convert them to a zombie. The game is over when all players have been 'infected', and become zombies. 
+HvZ, also known as Humans vs. Zombies, is a variant of the common game of tag. Two teams exist, the Humans, and the Zombies; we only had four players, so three start as humans, and one as a zombie. Zombies attempt to catch the humans, and by doing so will convert them to a zombie. The game is over when all players have been 'infected', and become zombies. 
 
-In our system we choose to give humans 'guns', using IR emitters in a fashion similar to the first project (LINK) they can 'stun' zombies. Stunned zombies are not able to move for a period of time, given the human a chance to escape. Zombies cannot be 'killed', only 'stunned', the duration of their stun is increased with each 'stun'.
+In our system we choose to give humans 'guns', using IR emitters in a fashion similar to the first project ([link](https://github.com/paulhunter/csc460/wiki/Phase-1-Report)) they can 'stun' zombies. Stunned zombies are not able to move for a period of time, giving the human a chance to escape. Zombies cannot be 'killed', only 'stunned', the duration of their stun is increased with each 'stun'.
 
-When a human is tagged by a zombie, they lose their 'shield', a protective device we assumed they had at the start of the game. Upon a second tag by a zombie, a human 'turns', becoming a stunned zombie, later to become an active zombie player. Initially we thought to have zombies bump into humans to tag them, but later we simply gave them a 'gun' also. 
+When a human is tagged by a zombie, they lose their 'shield', a protective device we assumed they had at the start of the game. Upon a second tag by a zombie, a human 'turns', becoming a stunned zombie, and after a period of time they later become an active zombie player. Initially we thought to have zombies bump into humans to tag them, but later we simply gave them a 'gun' as well. 
 
 Individual Roombas are controlled through autonomous functions such as wall detection, which were written or integrated by each of the teams. In addition, a common base station element allows each team to use a two joystick controller with a single push button. A video below shows a demo of the system. 
 
@@ -26,7 +26,7 @@ A more detailed video discussing the various state and LED behaviour can be foun
 [![Individual Roomba Demonstration](http://img.youtube.com/vi/4Hd1My_BxAc/0.jpg)](http://www.youtube.com/watch?v=4Hd1My_BxAc)
 
 ##3.0 System Overview
-The system itself contains five independent Arduino systems, four Roombas, and four custom controllers. All communication between Arduinos are wireless. Currently the Basestation coordinates all aspects of game play, the individual agents within the game can be thought of as slaves. A high level block diagram of the system is given below in Figure 1.
+The system itself contains five independent Arduino systems, four Roombas, and four custom controllers. All communication between Arduinos are wireless. Currently the Basestation coordinates all aspects of game play as the master, and the individual agents within the game can be thought of as slaves. A high level block diagram of the system is given below in Figure 1.
 
 <img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_1.png">
 <br><i>Figure 1 - High Level Block Diagram of HvZ Roomba System</i>
@@ -46,17 +46,17 @@ With four teams playing the game at the same time, a total of 8 two-axis joystic
 <br><i>Figure 3 - High Level Block Basestation System</i>
 
 ##4.2 Controllers + Controller Hub
-Each controller features a left and right two-axis joystick, as well as a center push button for user input. To show that power has been correctly connected to the controller a LED indicator is also present. Below a breakdown of the controllers components and wiring is given; note that the pull-up resistor is not present for the push button. 
+Each controller features a left and right two-axis joystick, as well as a center push button for user input. To show that power has been correctly connected to the controller, a LED indicator is also present. Below a breakdown of the controllers' components and wiring is given; note that the pull-up resistor is not present for the push button. 
 
 <img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_4.png">
 <br><i>Figure 4 - Controller Schematic</i>
 
-To avoid a mess of wires connecting all four controllers to the base station a hub was bread boarded to standardize the connections of controllers. The result was an eight pin connector which utilized seven pins to carry power to the controller, pins 0 and 1, and carry signals back to the hub, pins 3 through 7. pin 2 was not used. Below a wiring diagram is given for the Controller Hub; note the presence of pull-up resistors for each of the push button ports. 
+To avoid a mess of wires connecting all four controllers to the base station, a hub was bread boarded to standardize the connections of controllers. The result was an eight pin connector which utilized seven pins to carry power to the controller, pins 0 and 1, and carry signals back to the hub, pins 3 through 7. pin 2 was not used. Below a wiring diagram is given for the Controller Hub; note the presence of pull-up resistors for each of the push button ports. 
 
 <img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_5.png">
 <br><i>Figure 5 - Controller Hub Schematic</i>
 
-A photo showing the Controller Hub, implemented on a breadboard, is below, followed by a photo of the complete base station. As can be seen we used segments of Ethernet cable and small sectors of matrix board to create the connectors at either end. 
+A photo showing the Controller Hub, implemented on a breadboard, is shown below, followed by a photo of the complete base station. As seen, we used segments of Ethernet cable and small sectors of matrix board to create the connectors at either end. 
 
 <img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_6.jpg">
 <br><i>Figure 6 - Photo of Controller Hub on Breadboard</i>
@@ -167,8 +167,10 @@ All four Roomba's have a unique game id, numbered 0 to 3. Through this, the base
  4. Apply the appropriate servo motor angle changes 
  5. Resubscribe to the `radio_receive_service`
 
+Below is a flowchart describing how the round robin task `update_radio_state` works.
+
 <img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_9.png">
-<br><i>Figure 9 - Radio Flowchart Diagram</i>
+<br><i>Figure 9 - Flowchart for update_radio_state task</i>
 
 ####5.3.1 IR Emitter
 To tag other players in our HvZ game, Roombas must use an IR emitter to hit another Roomba's IR Receiver. The main libraries used for the IR emitter and receiver were provided by Daniel, and can be found in the files `ir.cpp` and `ir.h`. The core library logic for such components was completed in Project 1 Phase 1, of which further reading can be found [here]( https://github.com/paulhunter/csc460/wiki/Phase-1-Report).
@@ -183,7 +185,7 @@ The receiver works as an interrupt, and does not currently reside in any specifi
 ####5.3.3 Servomotor
 The servomotor connected to the Roomba is combined with an IR transmitter on top of it, to give more flexibility to the user in aiming and targeting other players. The Servo motor is controlled using the right analog joystick, and has 180 degrees of motion overall. In the past we have created a system that reads joystick input, and rotates the Servo motor to a relative position based on this input. In this project, we simply took the same logic, but instead of reading the joystick value directly, we send the joystick value over the radio. Further information about our past project using a servomotor can be found [here](https://github.com/paulhunter/csc460/wiki/Phase-1-Report).
 
-As stated before, the round robin task `update_radio_state` will receive a packet from the base station. From there, this task will read the servo motor analog input, and map this value from 0 - 255 to -20 - 20. It will then add this new mapped value to the servo's current angle, which is a number between 0 - 180. It will then launch a system task to rotate the servomotor.
+As stated before, the round robin task `update_radio_state` will receive a packet from the base station. From there, this task will read the servo motor analog input, and map this value from 0 - 255 to -20 - 20. It will then add this new mapped value to the servo's current angle, which is a number between 0 - 180. It will then launch a system task to rotate the servomotor. Below is a code snippet for the task that rotates the servomotor.
 
     void Servo_Rotate()
     {
@@ -202,7 +204,7 @@ This system level task can last from 0 - 2300 microseconds to create the proper 
 As this task runs with system level priority, it is never interrupted by any other task. It is dangerous to have a system level task using the built-in `delay_us` function because it will block all other tasks from running for that period of time. We allowed this to happen in our system because the function `Servo_Rotate` guaranteed to never delay for more than 2300 microseconds.
 
 ####5.3.4 Collision Detection and Music
-To add a variety of autonomy to the system, collision detection was implemented. Using Neil's code found in `roomba.cpp` and `roomba.h`, we queried for the external sensor data to determine if the front Roomba bumpers had collided with anything. Specifically, when querying for external sensor data through the Open Interface serial protocol, we receive back ten bytes for various sensor values. Looking at the first byte, the 3 most significant bits contain no information. The 5 least significant bits contain sensor information for: wheeldrop caster, wheeldrop left, wheeldrop right, bump left, and bump right. If any of these sensors are triggered, the corresponding bit is flipped to 1. 
+To add a variety of autonomy to the system, collision detection was implemented. Using Neil's code found in `roomba.cpp` and `roomba.h`, we queried for the external sensor data to determine if the front Roomba bumpers had collided with anything. Specifically, when querying for external sensor data through the Open Interface serial protocol, we receive back ten bytes for various sensor values. Looking at the first byte, the 3 most significant bits contain no information. The 5 least significant bits contain sensor information for: wheeldrop caster, wheeldrop left, wheeldrop right, bump left, and bump right. If any of these sensors are triggered, the corresponding bit is flipped to 1. Below describes the wheeldrop and bumper byte, and specifically which bits represent which sensor.
 
 <img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_10.png">
 <br><i>Figure 10 - Byte diagram for the Wheeldrop and Bumper bit sensors</i>
