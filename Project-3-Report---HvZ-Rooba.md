@@ -167,7 +167,8 @@ All four Roomba's have a unique game id, numbered 0 to 3. Through this, the base
 4. Apply the appropriate servo motor angle changes 
 5. Resubscribe to the `radio_receive_service`
 
-# (Justin) INSERT FLOWCHART DIAGRAM FOR RECEIVING PACKET
+<img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_9.png">
+<br><i>Figure 9 - Radio Flowchart Diagram</i>
 
 ####5.3.1 IR Emitter
 To tag other players in our HvZ game, Roombas must use an IR emitter to hit another Roomba's IR Receiver. The main libraries used for the IR emitter and receiver were provided by Daniel, and can be found in the files `ir.cpp` and `ir.h`. The core library logic for such components was completed in Project 1 Phase 1, of which further reading can be found [here]( https://github.com/paulhunter/csc460/wiki/Phase-1-Report).
@@ -249,16 +250,3 @@ Using such a configuration, we needed to overcome a communication barrier to all
 
 ##7.0 Conclusions and Recommendations. 
 Overall, our group managed to successfully build a tag themed game featuring four Roomba's controlled by human player's using a central base station. We managed to overcome the difficulties of polling up to 16 different analog inputs, sending specific controls and game state information to specific players over the radio, and controlling the Roomba through the serial port using the Open Interface protocol. We managed to run the base station code and the Roomba controller code using our RTOS built in Project 2 without many issues overall. In the future, we would recommend more thoroughly testing the RTOS before starting this project. Although we had many test cases in Project 2, inevitably we found various scheduling errors that forced us to change the way we spawned tasks during this project. Furthermore, we found using the nRF24L01 2.4GHz radio added more complexity and problems overall due to hardware issues. Many times it was difficult to determine whether the radio or the code was malfunctioning, and since our project used 5 of these radios it was inevitable that we always had at least one that did not work as expected. We would recommend either using a wireless transmitter and receiver using the 2.4 GHz UHF and 5 GHz SHF ISM radio bands (Wi-Fi), or some other form of wireless communication such as Bluetooth. This would alleviate the hardware issues we found associated with the radios being used. 
-
-
-#REMOVE WHATS BELOW AFTER FINAL DRAFT
-Example Syntax:
-<img src="https://github.com/paulhunter/csc460/blob/master/P2_TTA/images/figure_1.png">
-<br><i>Figure 1 - High Level Block Diagram of Control Basestation</i>
-
-`code` goes in tildas. 
-
-snippets of code just need to be indented (4space) into the the page, also needs a new line before and after the code snippet. 
-
-    void function():
-        test1.value = true;
