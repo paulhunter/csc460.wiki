@@ -203,7 +203,8 @@ As this task runs with system level priority, it is never interrupted by any oth
 ####5.3.4 Collision Detection and Music
 To add a variety of autonomy to the system, collision detection was implemented. Using Neil's code found in `roomba.cpp` and `roomba.h`, we queried for the external sensor data to determine if the front Roomba bumpers had collided with anything. Specifically, when querying for external sensor data through the Open Interface serial protocol, we receive back ten bytes for various sensor values. Looking at the first byte, the 3 most significant bits contain no information. The 5 least significant bits contain sensor information for: wheeldrop caster, wheeldrop left, wheeldrop right, bump left, and bump right. If any of these sensors are triggered, the corresponding bit is flipped to 1. 
 
-# (Justin) Byte diagram of sensor data
+<img src="https://github.com/paulhunter/csc460/blob/master/P3_BaseStation/images/figure_10.png">
+<br><i>Figure 10 - Byte diagram for the Wheeldrop and Bumper bit sensors</i>
 
 A periodic task was setup to query for sensor data every 60 ticks, with a worst case execution time of 50 ticks. The task checks if either the bump left or bump right bit was flipped to 1, and if so plays specific music and switches it's internal mode from USER mode to RAGE mode. In our semi autonomous system, USER mode allows the user to control the Roomba via the joystick on the base station. In RAGE mode, the Roomba takes control and charges at any unsuspecting Roomba's in its path. Therefore, if the Roomba ever detects a collision in front of itself, it will go into RAGE mode for 7 radio packets and charge forward. A video discussing this sort of behaviour is found below.
 
