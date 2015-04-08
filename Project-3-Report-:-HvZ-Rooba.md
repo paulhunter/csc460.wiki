@@ -1,5 +1,5 @@
-Authors
-  Justin Guze
+Authors:
+  Justin Guze,
   Paul Hunter
 
 ##1.0 Introduction
