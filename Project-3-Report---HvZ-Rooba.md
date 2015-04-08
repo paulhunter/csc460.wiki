@@ -243,12 +243,5 @@ Our complete system is comprised of 4 Roombas with an Arduino board connected to
 
 Using such a configuration, we needed to overcome a communication barrier to allow the base station to broadcast a radio packet to each Roomba containing game state information and the Roomba's player controls. To alleviate this, we stored 4 radio addresses where each index corresponded to a Roomba's player id. Then, the base station could simply poll each player's analog controllers and send a radio packet with the appropriate information to the player's radio address. Using this method, we were able to avoid creating a more extensive network architecture on top of `radio.cpp` and `radio.h`. 
 
-
-#I really don't know what else we can add here. This was the brunt of our communication paradigms
-
-- We had to overcome how to broadcast to the whole group without needing to create more networking architecture over the radio. 
-- Fortunately, the radio provides UDP +TCP-Features
-- How does all the game logic get passed around etc. 
-
 ##7.0 Conclusions and Recommendations. 
 Overall, our group managed to successfully build a tag themed game featuring four Roomba's controlled by human player's using a central base station. We managed to overcome the difficulties of polling up to 16 different analog inputs, sending specific controls and game state information to specific players over the radio, and controlling the Roomba through the serial port using the Open Interface protocol. We managed to run the base station code and the Roomba controller code using our RTOS built in Project 2 without many issues overall. In the future, we would recommend more thoroughly testing the RTOS before starting this project. Although we had many test cases in Project 2, inevitably we found various scheduling errors that forced us to change the way we spawned tasks during this project. Furthermore, we found using the nRF24L01 2.4GHz radio added more complexity and problems overall due to hardware issues. Many times it was difficult to determine whether the radio or the code was malfunctioning, and since our project used 5 of these radios it was inevitable that we always had at least one that did not work as expected. We would recommend either using a wireless transmitter and receiver using the 2.4 GHz UHF and 5 GHz SHF ISM radio bands (Wi-Fi), or some other form of wireless communication such as Bluetooth. This would alleviate the hardware issues we found associated with the radios being used. 
